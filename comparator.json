@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss",
+    "BlackScholesAmericanPutSharpCalendar.exercise_boundary",
+    "BlackScholesAmericanPutSharpCalendar.zero_loss_classification",
+    "BlackScholesAmericanPutSharpCalendar.markov_policy_optimal",
+    "BlackScholesAmericanPutSharpCalendar.adaptive_rate",
+    "BlackScholesAmericanPutSharpCalendar.schedule_lower_bound",
+    "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate",
+    "BlackScholesAmericanPutSharpCalendar.dates_needed",
+    "BlackScholesAmericanPutSharpCalendar.preset_order"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

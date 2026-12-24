@@ -1,0 +1,230 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Black-Scholes puts with k exercise dates chosen one at a time: zero-loss cases and the exact exponential rate"
+  description: "Let an American put be exercised only at k dates, expiry included, each next date being picked at the current one. The model is Black-Scholes with constant real rate r and no dividends. The volatility sigma, strike K, expiry T and starting price s are positive. Let D_k be the American value minus the best value with k such dates. For k >= 2, D_k = 0 exactly when r <= 0 or immediate exercise is optimal at the start. Otherwise D_k = K exp(-(1+o(1)) sqrt(k/8)) as k tends to infinity, uniformly on compact sets of such prices s. The constant 8 is universal. For each 0<eps<1 an explicit rule loses at most K exp(-(1-eps)sqrt(k/8)) for large k. In the same case, for k dates all fixed in advance, the least loss is between c/k and rKT/k for every k >= 1, where c > 0 does not depend on k. Lean proves 9 of 9 compared theorems without assuming any cited result. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/black-scholes-american-put-sharp-calendar-loss-synthesis"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.PR", "q-fin.PR", "math.OC"]
+  msc2020: ["60G40", "91G20", "60J65"]
+
+sources:
+  - title: "Black-Scholes puts with k exercise dates chosen one at a time: zero-loss cases and the exact exponential rate"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/black-scholes-american-put-sharp-calendar-loss-synthesis"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/black-scholes-american-put-sharp-calendar-loss-synthesis"
+    relationship: other
+    author_endorsement: participated
+    note: "The result page with the statement and the written proof. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Pricing American options under negative rates"
+    authors:
+      - "J. Healy"
+    id: "https://arxiv.org/abs/2109.15157"
+    type: paper
+    location: "Proposition 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "No early exercise when r <= 0 and r <= q. With q = 0 this is the case r <= 0 of zero_loss_classification, which Lean proves and does not assume."
+  - title: "Advanced Derivatives Pricing and Risk Management"
+    authors:
+      - "C. Albanese"
+      - "G. Campolieti"
+    id: "ISBN 9780120476824"
+    type: book
+    location: "Chapter 1, Pricing Theory, p. 96, Proposition, part (ii)"
+    relationship: background
+    author_endorsement: n/a
+    note: "The American put is worth more than the European one exactly when r > 0. This is the case k = 1 of zero_loss_classification, which Lean proves and does not assume."
+  - title: "Optimal Stopping and Free-Boundary Problems"
+    authors:
+      - "G. Peskir"
+      - "A. Shiryaev"
+    id: "Peskir-Shiryaev, section 25"
+    type: book
+    location: "Section 25"
+    relationship: background
+    author_endorsement: n/a
+    note: "The exercise boundary of the American put. Lean proves the facts it needs directly."
+  - title: "A matched asymptotic expansions approach to continuity corrections for discretely sampled options. Part 2: Bermudan options"
+    authors:
+      - "Howison"
+    id: "https://people.maths.ox.ac.uk/howison/papers/discbermudan.pdf"
+    type: paper
+    location: "Section 3.4"
+    relationship: background
+    author_endorsement: n/a
+    note: "Equally spaced exercise dates, with losses of order 1/k."
+  - title: "On the convergence from discrete to continuous time in an optimal stopping problem"
+    authors:
+      - "Dupuis"
+      - "Wang"
+    id: "https://arxiv.org/abs/math/0505241"
+    type: paper
+    location: "arXiv:math/0505241"
+    relationship: background
+    author_endorsement: n/a
+    note: "Regular grids of dates with infinite horizon."
+  - title: "The Levy-Ciesielski construction of Brownian motion"
+    authors:
+      - "Lévy"
+      - "Ciesielski"
+    id: "Levy-Ciesielski construction"
+    type: folklore
+    location: "BrownianExists.lean"
+    relationship: background
+    author_endorsement: n/a
+    note: "A textbook construction. It supplies the Brownian motion used by the witnesses in Sanity.lean."
+  - title: "Quickest Detection with Discretely Controlled Observations"
+    id: "arXiv:1212.4717"
+    type: paper
+    location: "https://arxiv.org/abs/1212.4717"
+    relationship: background
+    author_endorsement: n/a
+    note: "Observation times may depend on the past. The risk is a detection delay and a false-alarm probability."
+  - title: "Adaptive Approximation of the Minimum of Brownian Motion"
+    id: "arXiv:1601.01276"
+    type: paper
+    location: "https://arxiv.org/abs/1601.01276"
+    relationship: background
+    author_endorsement: n/a
+    note: "Adaptive sampling of a Brownian path to estimate its minimum."
+  - title: "Controlling the time discretization bias for the supremum of Brownian Motion"
+    id: "arXiv:1705.06567"
+    type: paper
+    location: "https://arxiv.org/abs/1705.06567"
+    relationship: background
+    author_endorsement: n/a
+    note: "Threshold crossing probabilities for a Brownian maximum."
+  - title: "Optimistic optimization of a Brownian"
+    id: "arXiv:1901.04884"
+    type: paper
+    location: "https://arxiv.org/abs/1901.04884"
+    relationship: background
+    author_endorsement: n/a
+    note: "Locating the maximum of a Brownian path with high probability."
+  - title: "A simple and efficient numerical method for pricing discretely monitored early-exercise options"
+    id: "arXiv:1905.13407"
+    type: paper
+    location: "https://arxiv.org/abs/1905.13407"
+    relationship: background
+    author_endorsement: n/a
+    note: "A quadrature method for discretely monitored contracts."
+  - title: "An SFP--FCC Method for Pricing and Hedging Early-exercise Options under Lévy Processes"
+    id: "arXiv:1909.07319"
+    type: paper
+    location: "https://arxiv.org/abs/1909.07319"
+    relationship: background
+    author_endorsement: n/a
+    note: "Numerical valuation of early-exercise options."
+  - title: "Asymptotics of the quantization problem on metric measure spaces"
+    id: "arXiv:2503.18779"
+    type: paper
+    location: "https://arxiv.org/abs/2503.18779"
+    relationship: background
+    author_endorsement: n/a
+    note: "Approximation error in the Wasserstein distance."
+  - title: "Continuous-time Optimal Stopping through Deep Reinforcement Learning"
+    id: "arXiv:2606.17545"
+    type: paper
+    location: "https://arxiv.org/abs/2606.17545"
+    relationship: background
+    author_endorsement: n/a
+    note: "Training samples concentrated near the stopping boundary."
+  - title: "Sequential testing of a Wiener process with costly observations"
+    id: "doi:10.1080/07474946.2018.1427973"
+    type: paper
+    location: "https://doi.org/10.1080/07474946.2018.1427973"
+    relationship: background
+    author_endorsement: n/a
+    note: "Sequential testing in which each observation has a cost."
+  - title: "Corrected random walk approximations to free boundary problems in optimal stopping"
+    id: "doi:10.1239/aap/1189518637"
+    type: paper
+    location: "https://doi.org/10.1239/aap/1189518637"
+    relationship: background
+    author_endorsement: n/a
+    note: "Corrections between discrete and continuous stopping boundaries."
+  - title: "Convergence Speed of Bermudan, Randomized Bermudan, and Canadian Options"
+    id: "doi:10.3390/math13020213"
+    type: paper
+    location: "https://doi.org/10.3390/math13020213"
+    relationship: background
+    author_endorsement: n/a
+    note: "Corollary 1 is an upper bound of order 1/n for n equally spaced dates."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "BlackScholesAmericanPutSharpCalendar"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "BlackScholesAmericanPutSharpCalendar/Verify.lean"
+  sanity_file: "BlackScholesAmericanPutSharpCalendar/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 9
+  exact_claims: 9
+  total_claims: 9
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 9 compared theorems, under the hypotheses they state. No cited result is assumed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "The model wrote the Lean statements and proofs. The Lean kernel checks the library, and Verify.lean prints the axioms of its theorems. Challenge.lean holds one placeholder for each compared theorem."
+      prompting_notes: "The model worked from the written statement and proof in sources/."
+  spend_usd: "not tracked"
+  notes: "The human author built and operated the automated workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The Lean 4 kernel checked the library, and Verify.lean reported the axioms. Challenge.lean contains specification placeholders for the Palomar Comparator. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "The price is written as the explicit solution s exp((r - sigma^2/2) t + sigma B_t) of the stock equation, because Mathlib has no stochastic integral. The filtration is the natural filtration of the Brownian motion with all null sets added, made right-continuous. The dates tau_1, ..., tau_k are indexed from 0 to k - 1."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "BlackScholesAmericanPutSharpCalendar"
+  theorems:
+    - name: "adaptive_calendar_loss"
+      informal: "For every real r and all sigma, K, T > 0. For k >= 2 and every price s > 0, the least loss D_k(s) with k dates chosen one at a time is 0 if and only if r <= 0 or the American value equals the payoff of immediate exercise. If r > 0, then log(K / D_k(s)) / sqrt(k) tends to 1 / sqrt(8) as k tends to infinity, uniformly on every compact set of prices s > 0 at which the American value is strictly larger than the payoff. If r > 0 and s > 0 is such a price, there are c, C > 0 with c / k <= P_k(s) <= C / k for every k >= 1, where P_k is the least loss with k dates fixed in advance."
+    - name: "exercise_boundary"
+      informal: "For r, sigma, K, T > 0 the exercise boundary b satisfies 0 < b(t) < K for t < T and b(T) = K, and is nondecreasing and continuous on [0, T]. For t < T and x > 0 the American value at time t and price x equals the payoff if and only if x <= b(t). The prices at which waiting is strictly better at time 0 are those above b(0)."
+    - name: "zero_loss_classification"
+      informal: "For every real r and all sigma, K, T, s > 0. For k = 1 the only schedule is the expiry alone, D_1 and P_1 are both the American value minus the value of exercise at T, and this is 0 if and only if r <= 0. For k >= 1, 0 <= D_k <= P_k. For k >= 2, each of D_k = 0 and P_k = 0 holds if and only if r <= 0 or the American value equals the payoff, and 0 < D_k <= P_k if r > 0 and the American value is strictly larger than the payoff."
+    - name: "markov_policy_optimal"
+      informal: "For every real r, all sigma, K, T, s > 0 and every k >= 1, some k-date adaptive schedule with an exercise time attains the best value. It is a Markov policy: each next date and each decision to exercise is a Borel function of the current date and price, which may depend on k and on the index of the date."
+    - name: "adaptive_rate"
+      informal: "For r, sigma, K, T > 0. On every compact set of starting prices s > 0 at which the American value is strictly larger than the payoff, log(K / D_k(s)) / sqrt(k) tends to 1 / sqrt(8) uniformly as k tends to infinity. The convergence is not uniform on the set of all such prices. For each fixed k >= 2, D_k(s) tends to 0 as s decreases to b(0) and as s tends to infinity."
+    - name: "schedule_lower_bound"
+      informal: "For r, sigma, K, T > 0, a compact set J and 0 < delta < 1 there is L_0, depending only on r, sigma, K, T, J and delta, with this property for every Brownian motion, if every price in J is positive and has an American value strictly larger than the payoff. If s is in J, k >= 1 and L >= L_0, and some k-date adaptive schedule with some exercise time loses at most K e^(-L), then k >= (8 - delta) L^2."
+    - name: "explicit_rule_attains_rate"
+      informal: "For r, sigma, K, T > 0 and 0 < eps < 1 there are zeta in (0, 1/8] and a sequence in (0, 1), depending only on r, sigma, K, T and eps, that define an explicit rule for the next date. At every time t < T and scaled distance y > 0 from the boundary the set of allowed gaps has a largest element. For k >= 2 the rule has dates tau_1, ..., tau_k = T. It exercises at the first of tau_1, ..., tau_{k-1} at which the price is at or below the exercise boundary, and at tau_{k-1} if there is none. For every compact set J of positive starting prices at which the American value is strictly larger than the payoff, every s in J and every k >= 2, the rule gives an adaptive schedule and an exercise time that form a Markov policy. There is k_0, depending only on r, sigma, K, T, eps and J, such that for k >= k_0 it loses at most K exp(-(1 - eps) sqrt(k/8))."
+    - name: "dates_needed"
+      informal: "For r, sigma, K, T > 0 and s > 0 with American value strictly larger than the payoff. For every 0 < eps < 1 some k >= 1 has D_k(s) <= eps K. The least such k divided by log^2(1/eps) tends to 8 as eps decreases to 0, uniformly on compact sets of such prices."
+    - name: "preset_order"
+      informal: "For r, sigma, K, T, s > 0 there are c, c', C' > 0, depending only on these numbers, such that for every Brownian motion for which the American value at s is strictly larger than the payoff, c / k <= P_k(s) <= r K T / k for every k >= 1. For every 0 < eps < 1 some k >= 1 has P_k(s) <= eps K, and the least such k lies between c' / eps and C' / eps."

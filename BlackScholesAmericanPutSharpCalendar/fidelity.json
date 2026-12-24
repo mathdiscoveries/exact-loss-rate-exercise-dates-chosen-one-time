@@ -1,0 +1,571 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "0c5e65e42385d5d996f3d6d37da84c05df1b0bb2e2c49f122f2e5f026c26fd6b",
+  "discipline": "econ-finance",
+  "scope": {
+    "axiom_reports": 590,
+    "specification_definitions": 28,
+    "compared_theorems": 9,
+    "supporting": 581,
+    "note": "Verify.lean names 9 compared and 581 supporting theorems, including sanity checks. The comparator reports 28 definition checks. The packet exposes 24 source definitions and the kernel surface also contains Adaptive.mk. The wider dependency inventory has 137 entries. Definitions and generated helpers need not have standalone axiom reports."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "For every real r and all sigma, K, T > 0. For k >= 2 and every price s > 0, the least loss D_k(s) with k dates chosen one at a time is 0 if and only if r <= 0 or the American value equals the payoff of immediate exercise. If r > 0, then log(K / D_k(s)) / sqrt(k) tends to 1 / sqrt(8) as k tends to infinity, uniformly on every compact set of prices s > 0 at which the American value is strictly larger than the payoff. If r > 0 and s > 0 is such a price, there are c, C > 0 with c / k <= P_k(s) <= C / k for every k >= 1, where P_k is the least loss with k dates fixed in advance.",
+      "lean_theorem": "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss",
+      "lean_statement_sha256": "e714c31a05f5183c3fb0aa9334ebaae529548fac42408aa4524b6cdd7ddbb72a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BlackScholesAmericanPutSharpCalendar.Sanity.adaptive_calendar_loss_nonvacuous",
+      "justification": "The zero criterion covers every real rate. On positive-rate continuation the uniform logarithmic limit and positive two-sided preset bounds give the two stated orders. C3 ensures positive losses there."
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": false,
+      "informal_statement": "For r > 0 let b:[0,T) -> (0,K) be the optimal exercise boundary of the American put. Then A = g(S_0) holds if and only if S_0 <= b(0).",
+      "lean_theorem": "BlackScholesAmericanPutSharpCalendar.exercise_boundary",
+      "lean_statement_sha256": "4ca6b43b7175c739eb67d0648150115eb687d55844622e751a5b481a2d2fbcbd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BlackScholesAmericanPutSharpCalendar.Sanity.exercise_boundary_nonvacuous",
+      "justification": "The contact equivalence holds at all positive prices before expiry. The theorem also gives the open ray, strict boundary bounds, continuity, monotonicity and b(T) = K."
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "For every real r and all sigma, K, T, s > 0. For k = 1 the only schedule is the expiry alone, D_1 and P_1 are both the American value minus the value of exercise at T, and this is 0 if and only if r <= 0. For k >= 1, 0 <= D_k <= P_k. For k >= 2, each of D_k = 0 and P_k = 0 holds if and only if r <= 0 or the American value equals the payoff, and 0 < D_k <= P_k if r > 0 and the American value is strictly larger than the payoff.",
+      "lean_theorem": "BlackScholesAmericanPutSharpCalendar.zero_loss_classification",
+      "lean_statement_sha256": "4cb8c1565f9f5d7c0daa161040cfa54bf5e88c1ebc7cd4b66b45a468c5c3eeee",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BlackScholesAmericanPutSharpCalendar.Sanity.zero_loss_classification_nonvacuous",
+      "justification": "Both one-date differences subtract the same European gain and the calendar is forced to T. The ordering and both zero equivalences include r = 0. Strict loss holds throughout positive-rate continuation."
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": false,
+      "informal_statement": "For every real r and every k >= 1 the supremum defining D_k is attained, by a Markov policy. So full knowledge of the price history does not improve on knowledge of the date, the price and the number of dates left.",
+      "lean_theorem": "BlackScholesAmericanPutSharpCalendar.markov_policy_optimal",
+      "lean_statement_sha256": "2eaac9d06d90e9fcf1982bd935adcfe2e8fb921ce9337547894d93a72350b488",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BlackScholesAmericanPutSharpCalendar.Sanity.markov_policy_optimal_nonvacuous",
+      "justification": "The attaining pair satisfies the Borel policy condition and dominates every adaptive pair, including those using the whole observed past, for each k ≥ 1 and real rate."
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "Let r > 0. For every contract and every compact subset J of the strict continuation region (b(0), infinity), lim_{k->infinity} sup_{S_0 in J} | k^{-1/2} log( K / D_k(S_0) ) - 1/sqrt(8) | = 0. That is, D_k = K exp( -(1+o(1)) sqrt(k/8) ). The constant does not depend on r, sigma, K, T or S_0. Uniformity cannot be extended to the whole region: for each fixed k >= 2, D_k(S_0) -> 0 as S_0 decreases to b(0) and as S_0 -> infinity.",
+      "lean_theorem": "BlackScholesAmericanPutSharpCalendar.adaptive_rate",
+      "lean_statement_sha256": "0fa80bd77a08eb7f389e50d1db759161b1b40c5b1033a1f723de9b3bc89abeae",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BlackScholesAmericanPutSharpCalendar.Sanity.adaptive_rate_nonvacuous",
+      "justification": "Uniform convergence on compact sets, its negation on the full ray and both fixed-k endpoint limits are explicit. C3 permits taking logarithms on the ray."
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "is_main": true,
+      "informal_statement": "Let r > 0, let J be as in (c), and let 0 < delta < 1. There is Lambda_0, depending only on the contract, J and delta, such that for all S_0 in J, all k >= 1 and all Lambda >= Lambda_0: if some k-date adaptive schedule with some exercise time has loss at most K e^{-Lambda}, then k >= (8-delta) Lambda^2.",
+      "lean_theorem": "BlackScholesAmericanPutSharpCalendar.schedule_lower_bound",
+      "lean_statement_sha256": "c9b042dd31b5c58c5031b8dab737b9dc9b8f2e3603a1f8975bd472432c4f4788",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BlackScholesAmericanPutSharpCalendar.Sanity.schedule_lower_bound_nonvacuous",
+      "justification": "The common threshold precedes the Brownian model. The implication for every schedule and exercise pair is equivalent to the implication from existence of such a pair. Both bounds include equality."
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "is_main": true,
+      "informal_statement": "Let r > 0, put b(T) = K and Y_t = sigma^{-1} log(S_t/b(t)). For zeta in (0,1/8] and x in (0,1) consider this step at a time t < T with Y_t = y > 0: the next date is t+h, where h is the largest number in [0, min(T-t, x y^2)] with sigma^{-1} log( b(t+h)/b(t) ) <= zeta y. Take k >= 2. Start at time 0 with Y_0 > 0 (time 0 is not itself used as a date), produce dates tau_1, ..., tau_{k-1} by this step, and put tau_k = T. Exercise at the first of tau_1,...,tau_{k-1} at which Y <= 0; if there is none, exercise at tau_{k-1}. Once a date equals T, or Y <= 0 at a date, all later dates are put at T. For every eps in (0,1) there are zeta and a sequence x_1, x_2, ... in (0,1), depending only on eps and the contract, such that, if x = x_n is used when n of the dates tau_1,...,tau_{k-1} remain to be fixed, then for every compact J in (b(0), infinity) the loss of this Markov policy is at most K exp( -(1-eps) sqrt(k/8) ) for all S_0 in J and all k >= k_0(eps, J, contract).",
+      "lean_theorem": "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate",
+      "lean_statement_sha256": "13b588353d7296946d9551393d9bd34256af75493b8f70fa5a49b1908d1a4424",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BlackScholesAmericanPutSharpCalendar.Sanity.explicit_rule_attains_rate_nonvacuous",
+      "justification": "The parameters precede J and the cutoff precedes the model. The greatest gap, actual calendar, forced penultimate exercise and Markov property are covered. Only the error estimate needs the cutoff."
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "is_main": true,
+      "informal_statement": "Let r > 0 and A > g(S_0). For 0 < eps < 1 let N(eps) be the least k with D_k <= eps K. Then N(eps) is finite and lim_{eps -> 0} N(eps) / log^2(1/eps) = 8, uniformly for S_0 in compact subsets of (b(0), infinity).",
+      "lean_theorem": "BlackScholesAmericanPutSharpCalendar.dates_needed",
+      "lean_statement_sha256": "33f3b0e89655b400511c354fb3aecad0416fa7d3dc367ebf0d5b094807e875ea",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BlackScholesAmericanPutSharpCalendar.Sanity.dates_needed_nonvacuous",
+      "justification": "Existence rules out an empty infimum for 0 < ε < 1. The least positive count divided by the squared logarithm tends uniformly to 8 from the right at zero on every compact subset."
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "Let r > 0 and A > g(S_0). There is c > 0, depending on the contract and S_0, such that c/k <= P_k <= rKT/k for every k >= 1. So the least number of preset dates with P_k <= eps K is of exact order 1/eps",
+      "lean_theorem": "BlackScholesAmericanPutSharpCalendar.preset_order",
+      "lean_statement_sha256": "306845197c667efd7d73f3a604efef1dc3f4b8c2801c920497bddfaaab1035f5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BlackScholesAmericanPutSharpCalendar.Sanity.preset_order_nonvacuous",
+      "justification": "The positive constants precede the model. The upper constant is rKT for all k ≥ 1. Existence and both reciprocal bounds apply to the minimum count for every 0 < ε < 1."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.InFiltration",
+      "kind": "junk_value_api",
+      "justification": "The indexed supremum joins coordinate sigma algebras in a complete lattice. Each past contains the coordinate at zero. No real supremum is taken."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.adaptLoss",
+      "kind": "nat_truncating_sub",
+      "justification": "Both american and bestValue are real. Their difference is real even though the date count is natural."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss",
+      "kind": "division_operator",
+      "justification": "Real division uses positive K and eventually positive adaptive loss by zero_loss_classification on continuation. Eventually k ≥ 2, so √k is positive, as is √8."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss",
+      "kind": "junk_value_api",
+      "justification": "The logarithm sees K divided by a strictly positive loss eventually on each compact set. The roots have positive inputs on this tail. Values at k = 0 cannot change the limit."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_rate",
+      "kind": "division_operator",
+      "justification": "Both convergence tests use real ratios. On the full continuation ray and its subsets the loss is positive for k ≥ 2, and √k and √8 are positive."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_rate",
+      "kind": "junk_value_api",
+      "justification": "The log argument is positive by zero_loss_classification on continuation for k ≥ 2. The full-ray failure also concerns arbitrarily large k, so no endpoint convention for the roots enters."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.american",
+      "kind": "junk_value_api",
+      "justification": "The constant expiry stop is admissible. Bounded payoff and discount bound all gains by K exp(|r|T). See american_bddAbove and gain_le_expiry for the rate branches."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.bestValue",
+      "kind": "junk_value_api",
+      "justification": "For each class used at k ≥ 1 the all-expiry calendar admits exercise at T. The almost-sure horizon and bounded discounted payoff give a finite upper bound."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.boundary",
+      "kind": "junk_value_api",
+      "justification": "For positive rates the contact set is nonempty by exists_exc_eq_zero and exc_bd and bounded by K by nonnegativity. boundary_eq and boundary_expiry identify its endpoint."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.boundary",
+      "kind": "nat_truncating_sub",
+      "justification": "K − x is real and T − t uses nonnegative reals. The latter agrees with ordinary subtraction throughout 0 ≤ t ≤ T."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.boundary",
+      "kind": "truncating_sub",
+      "justification": "Truncation of remaining time has no effect before expiry. At t = T the intended horizon is exactly zero."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.datesNeeded",
+      "kind": "junk_value_api",
+      "justification": "dates_needed supplies a positive feasible count for every claimed tolerance and price. Nat.sInf_mem then realizes the minimum."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.dates_needed",
+      "kind": "division_operator",
+      "justification": "Eventually 0 < ε < 1 in the right-hand filter. The real reciprocal exceeds one, so its squared logarithm is positive."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.dates_needed",
+      "kind": "junk_value_api",
+      "justification": "The log argument 1/ε exceeds one throughout the relevant punctured neighborhood. The value assigned at ε = 0 plays no role."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.exercise_boundary",
+      "kind": "nat_truncating_sub",
+      "justification": "The horizon subtraction is on nonnegative real times, with t < T in the contact equivalence. There is no natural count subtraction."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.exercise_boundary",
+      "kind": "truncating_sub",
+      "justification": "The contact equivalence only subtracts t strictly below T. The separate expiry identity uses zero time to go."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate",
+      "kind": "division_operator",
+      "justification": "Both occurrences of division by 8 are real with positive denominator. The date count is coerced to a real before division."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate",
+      "kind": "junk_value_api",
+      "justification": "IsGreatest certifies that the supremum is an allowed gap and dominates every candidate. Since k ≥ 2 the root is taken at a positive real."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate",
+      "kind": "nat_truncating_sub",
+      "justification": "American value and the specific rule gain are real. Their difference does not truncate."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.gain",
+      "kind": "junk_value_api",
+      "justification": "Brownian probability, exercise_le and the bounded horizon give an almost-sure integrable bound K exp(|r|T). Stopped-state measurability and integrability follow from aemeasurable_state, integrable_state and gain_eq."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.logDist",
+      "kind": "division_operator",
+      "justification": "The model has σ > 0. The boundary is positive up to and including expiry by exercise_boundary. Every denominator used on a price path is positive."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.logDist",
+      "kind": "junk_value_api",
+      "justification": "Positive seed and exponential stock give positive prices. The boundary is positive, so each evaluated ratio is in the ordinary logarithm domain."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.presetDatesNeeded",
+      "kind": "junk_value_api",
+      "justification": "preset_order gives a feasible k ≥ 1 for each 0 < ε < 1 in continuation. The natural infimum is attained, excluding the empty-set fallback."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.presetLoss",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference of the American and preset values is real. The natural date count indexes the class only."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.preset_order",
+      "kind": "division_operator",
+      "justification": "k ≥ 1 after real coercion and ε > 0 give positive divisors in the loss and count estimates."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.ruleDate",
+      "kind": "nat_truncating_sub",
+      "justification": "The recursive branch requires i + 1 < k. Thus k − (i + 1) is a strictly positive remaining count. The other branch returns expiry."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.ruleGaps",
+      "kind": "division_operator",
+      "justification": "The inverse volatility is finite since σ > 0. Both evaluation times are at most T for an admissible gap, where boundary is positive."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.ruleGaps",
+      "kind": "junk_value_api",
+      "justification": "The time constraint and exercise_boundary give positive numerator and denominator, including when the gap reaches expiry. Their ratio admits the ordinary real log."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.ruleIndex",
+      "kind": "junk_value_api",
+      "justification": "For k ≥ 2 the index k − 1 is always present via i + 1 = k. The infimum is the first candidate and cannot silently select the seed."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.ruleNext",
+      "kind": "junk_value_api",
+      "justification": "In the active branch zero is feasible and T − t bounds all gaps. ruleGaps_greatest proves attainment and ruleGap_pos gives progress for positive parameters."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.schedule_lower_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "American value minus gain is a real loss. The natural date count is cast to real for comparison with the quadratic bound."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.stock",
+      "kind": "division_operator",
+      "justification": "The variance correction is real division by the positive constant 2."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.stock",
+      "kind": "nat_truncating_sub",
+      "justification": "The signed drift r − σ²/2 is real. Negative rates and negative drifts are preserved."
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.zero_loss_classification",
+      "kind": "nat_truncating_sub",
+      "justification": "The one-date European gain is subtracted from the real American value in both identities. Neither subtraction acts on a count."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.waitRegion",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Peskir and A. Shiryaev, Optimal Stopping and Free-Boundary Problems, Birkhäuser (2006), §25 on the American put. See Setting, strict continuation region and Challenge.lean, waitRegion.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Strict value improvement at a positive spot. The ray description is proved for positive rates."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.american",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Peskir and A. Shiryaev, Optimal Stopping and Free-Boundary Problems, Birkhäuser (2006), §25 on the American put. See Setting, American value and Challenge.lean, american.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All stopping times bounded by the horizon enter the supremum. There is no finite grid in this definition."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.gain",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Peskir and A. Shiryaev, Optimal Stopping and Free-Boundary Problems, Birkhäuser (2006), §25 on the American put. See Setting, Exercise and Challenge.lean, gain.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Discount and price both use the realized exercise time. The measure is the one under which B is Brownian."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.stock",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Peskir and A. Shiryaev, Optimal Stopping and Free-Boundary Problems, Birkhäuser (2006), §25 on the American put. See Setting, stock dynamics and Challenge.lean, stock.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The exponential uses drift r − σ²/2 and diffusion σ, with deterministic seed s and no dividends. This is the explicit price process in the stated model."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.putPay",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Peskir and A. Shiryaev, Optimal Stopping and Free-Boundary Problems, Birkhäuser (2006), §25 on the American put. See Setting, payoff and Challenge.lean, putPay.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The positive part of K − x gives zero also at the strike."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.IsStop",
+      "discipline": "econ-finance",
+      "canonical_reference": "I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed., Springer (1991), Ch. 1 on filtrations and stopping times and Ch. 2 on Brownian motion. See Setting, American value and Exercise and Challenge.lean, IsStop.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every weak sublevel lies in the corresponding augmented past. Boundedness is supplied by the valuation or the calendar."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.InFiltration",
+      "discipline": "econ-finance",
+      "canonical_reference": "I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed., Springer (1991), Ch. 1 on filtrations and stopping times and Ch. 2 on Brownian motion. See Setting, usual augmented natural filtration and Challenge.lean, InFiltration.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For each u > t the past coordinates through u are joined with all outer-null sets. The universal quantifier takes the right-continuous intersection."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.boundary",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Peskir and A. Shiryaev, Optimal Stopping and Free-Boundary Problems, Birkhäuser (2006), §25 on the American put. See Setting, exercise boundary, and Theorem (e) and Challenge.lean, boundary.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The remaining horizon is T − t. Linear contact with K − x avoids spurious zero-payoff contacts above K at maturity. The supremum gives K there."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.presetLoss",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Losses and Challenge.lean, presetLoss.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The preset constraint applies to dates. Exercise still uses the observed past."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.Preset",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Preset schedules and Challenge.lean, Preset.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every date is deterministic. Any finite set containing T of size at most k can be padded. Repeated entries do not change available exercise times."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.Adaptive",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Adaptive schedules and Challenge.lean, Adaptive.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Weak pointwise ordering allows ties. All dates are stops, the first is deterministic, each successor is known at its predecessor, and the final date is T. Zero consumes a slot."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.KnownAt",
+      "discipline": "econ-finance",
+      "canonical_reference": "I. Karatzas and S. E. Shreve, Brownian Motion and Stochastic Calculus, 2nd ed., Springer (1991), Ch. 1 on filtrations and stopping times and Ch. 2 on Brownian motion. See Setting, Adaptive schedules and Challenge.lean, KnownAt.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every next-date sublevel intersected with each current-date sublevel belongs to the past at that cutoff. This tests the stopped sigma algebra."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.bestValue",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Losses and Challenge.lean, bestValue.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One supremum ranges over schedules in the given class and their stopping times jointly."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.IsExercise",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Exercise and Challenge.lean, IsExercise.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The time must be a stop and must belong to the calendar almost surely. No Markov constraint enters."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.adaptLoss",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Losses and Challenge.lean, adaptLoss.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "American value minus the joint adaptive supremum preserves signed real differences."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.IsMarkovPolicy",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Markov policies and Challenge.lean, IsMarkovPolicy.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each index has a Borel successor map and a Borel stop set in time and spot. The first acceptance or the final date determines exercise. Admissibility is checked separately."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.ruleExercise",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Theorem (e), exercise convention and Challenge.lean, ruleExercise.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Evaluating the calendar at the chosen index retains forced exercise above the boundary when no hit occurs."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.ruleIndex",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Theorem (e), exercise convention and Challenge.lean, ruleIndex.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The first qualifying positive index wins. Inserting k − 1 unconditionally gives the required fallback, including index 1 for k = 2."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.ruleDate",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Theorem (e), recursion and Challenge.lean, ruleDate.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Index zero is a seed. The first step uses s even on exceptional paths. Later steps use observed stock, with ξ indexed by the remaining nonterminal slots."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.ruleNext",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Theorem (e), largest step and Challenge.lean, ruleNext.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Before maturity at positive distance the date adds the greatest gap. The inactive branch returns T."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.ruleGaps",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Theorem (e), allowed gaps and Challenge.lean, ruleGaps.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Nonnegative gaps respect maturity, ξy² and the scaled logarithmic boundary displacement, all inclusively."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.logDist",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Theorem (e), distance from the boundary and Challenge.lean, logDist.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The distance is log(spot / boundary) divided by σ. The ratio is positive along the model paths."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.datesNeeded",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Theorem (f) and Challenge.lean, datesNeeded.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The least positive adaptive budget meeting the weak tolerance bound is taken over natural numbers."
+    },
+    {
+      "decl": "BlackScholesAmericanPutSharpCalendar.presetDatesNeeded",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Theorem (g) and Challenge.lean, presetDatesNeeded.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The least positive preset budget uses the same tolerance εK and includes equality."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

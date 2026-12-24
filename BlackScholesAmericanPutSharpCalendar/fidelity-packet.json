@@ -1,0 +1,504 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "stop",
+              "type": "∀ (i : Fin k), BlackScholesAmericanPutSharpCalendar.IsStop P B (τ i)"
+            },
+            {
+              "binder": "explicit",
+              "name": "mono",
+              "type": "∀ (i j : Fin k), i ≤ j → ∀ (ω : Ω), τ i ω ≤ τ j ω"
+            },
+            {
+              "binder": "explicit",
+              "name": "first",
+              "type": "∀ (i : Fin k), ↑i = 0 → ∃ (c : NNReal), ∀ (ω : Ω), τ i ω = c",
+              "type_typed": "∀ (i : Fin k), (↑i : ℕ) = 0 → ∃ (c : NNReal), ∀ (ω : Ω), τ i ω = c"
+            },
+            {
+              "binder": "explicit",
+              "name": "next",
+              "type": "∀ (i j : Fin k), ↑j = ↑i + 1 → BlackScholesAmericanPutSharpCalendar.KnownAt P B (τ i) (τ j)",
+              "type_typed": "∀ (i j : Fin k), (↑j : ℕ) = (↑i : ℕ) + 1 → BlackScholesAmericanPutSharpCalendar.KnownAt P B (τ i) (τ j)"
+            },
+            {
+              "binder": "explicit",
+              "name": "last",
+              "type": "∀ (i : Fin k), ↑i + 1 = k → ∀ (ω : Ω), τ i ω = T",
+              "type_typed": "∀ (i : Fin k), (↑i : ℕ) + 1 = k → ∀ (ω : Ω), τ i ω = T"
+            }
+          ],
+          "name": "BlackScholesAmericanPutSharpCalendar.Adaptive.mk",
+          "type": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {B : NNReal → Ω → ℝ} {T : NNReal} {k : ℕ}\n  {τ : Fin k → Ω → NNReal},\n  (∀ (i : Fin k), BlackScholesAmericanPutSharpCalendar.IsStop P B (τ i)) →\n    (∀ (i j : Fin k), i ≤ j → ∀ (ω : Ω), τ i ω ≤ τ j ω) →\n      (∀ (i : Fin k), ↑i = 0 → ∃ (c : NNReal), ∀ (ω : Ω), τ i ω = c) →\n        (∀ (i j : Fin k), ↑j = ↑i + 1 → BlackScholesAmericanPutSharpCalendar.KnownAt P B (τ i) (τ j)) →\n          (∀ (i : Fin k), ↑i + 1 = k → ∀ (ω : Ω), τ i ω = T) → BlackScholesAmericanPutSharpCalendar.Adaptive P B T k τ"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "stop",
+          "projection": "BlackScholesAmericanPutSharpCalendar.Adaptive.stop",
+          "type": "∀ (i : Fin k), BlackScholesAmericanPutSharpCalendar.IsStop P B (τ i)"
+        },
+        {
+          "binder": "explicit",
+          "name": "mono",
+          "projection": "BlackScholesAmericanPutSharpCalendar.Adaptive.mono",
+          "type": "∀ (i j : Fin k), i ≤ j → ∀ (ω : Ω), τ i ω ≤ τ j ω"
+        },
+        {
+          "binder": "explicit",
+          "name": "first",
+          "projection": "BlackScholesAmericanPutSharpCalendar.Adaptive.first",
+          "type": "∀ (i : Fin k), ↑i = 0 → ∃ (c : NNReal), ∀ (ω : Ω), τ i ω = c",
+          "type_typed": "∀ (i : Fin k), (↑i : ℕ) = 0 → ∃ (c : NNReal), ∀ (ω : Ω), τ i ω = c"
+        },
+        {
+          "binder": "explicit",
+          "name": "next",
+          "projection": "BlackScholesAmericanPutSharpCalendar.Adaptive.next",
+          "type": "∀ (i j : Fin k), ↑j = ↑i + 1 → BlackScholesAmericanPutSharpCalendar.KnownAt P B (τ i) (τ j)",
+          "type_typed": "∀ (i j : Fin k), (↑j : ℕ) = (↑i : ℕ) + 1 → BlackScholesAmericanPutSharpCalendar.KnownAt P B (τ i) (τ j)"
+        },
+        {
+          "binder": "explicit",
+          "name": "last",
+          "projection": "BlackScholesAmericanPutSharpCalendar.Adaptive.last",
+          "type": "∀ (i : Fin k), ↑i + 1 = k → ∀ (ω : Ω), τ i ω = T",
+          "type_typed": "∀ (i : Fin k), (↑i : ℕ) + 1 = k → ∀ (ω : Ω), τ i ω = T"
+        }
+      ],
+      "kind": "structure",
+      "name": "BlackScholesAmericanPutSharpCalendar.Adaptive",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → NNReal → (k : ℕ) → (Fin k → Ω → NNReal) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.InFiltration",
+      "type": "{Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → NNReal → Set Ω → Prop",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (t : NNReal) (A : Set Ω) =>\n  ∀ (u : NNReal), t < u → MeasurableSet A"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.IsExercise",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → {k : ℕ} → (Fin k → Ω → NNReal) → (Ω → NNReal) → Prop",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) {k : ℕ} (τ : Fin k → Ω → NNReal)\n    (θ : Ω → NNReal) =>\n  BlackScholesAmericanPutSharpCalendar.IsStop P B θ ∧ ∀ᵐ (ω : Ω) ∂P, ∃ (i : Fin k), θ ω = τ i ω"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.IsMarkovPolicy",
+      "type": "{Ω : Type u} → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → {k : ℕ} → (Fin k → Ω → NNReal) → (Ω → NNReal) → Prop",
+      "value": "fun {Ω : Type u} (B : NNReal → Ω → ℝ) (r σ s : ℝ) {k : ℕ} (τ : Fin k → Ω → NNReal) (θ : Ω → NNReal) =>\n  ∃ (next : Fin k → NNReal × ℝ → NNReal) (stopSet : Fin k → Set (NNReal × ℝ)),\n    (∀ (i : Fin k), Measurable (next i)) ∧\n      (∀ (i : Fin k), MeasurableSet (stopSet i)) ∧\n        (∀ (i j : Fin k),\n            ↑j = ↑i + 1 →\n              ∀ (ω : Ω), τ j ω = next i (τ i ω, BlackScholesAmericanPutSharpCalendar.stock B r σ s (τ i ω) ω)) ∧\n          ∀ (ω : Ω),\n            ∃ (i : Fin k),\n              θ ω = τ i ω ∧\n                (∀ j < i, (τ j ω, BlackScholesAmericanPutSharpCalendar.stock B r σ s (τ j ω) ω) ∉ stopSet j) ∧\n                  ((τ i ω, BlackScholesAmericanPutSharpCalendar.stock B r σ s (τ i ω) ω) ∈ stopSet i ∨ ↑i + 1 = k)",
+      "value_typed": "fun {Ω : Type u} (B : NNReal → Ω → ℝ) (r σ s : ℝ) {k : ℕ} (τ : Fin k → Ω → NNReal) (θ : Ω → NNReal) =>\n  ∃ (next : Fin k → NNReal × ℝ → NNReal) (stopSet : Fin k → Set (NNReal × ℝ)),\n    (∀ (i : Fin k), Measurable (next i)) ∧\n      (∀ (i : Fin k), MeasurableSet (stopSet i)) ∧\n        (∀ (i j : Fin k),\n            (↑j : ℕ) = (↑i : ℕ) + 1 →\n              ∀ (ω : Ω), τ j ω = next i (τ i ω, BlackScholesAmericanPutSharpCalendar.stock B r σ s (τ i ω) ω)) ∧\n          ∀ (ω : Ω),\n            ∃ (i : Fin k),\n              θ ω = τ i ω ∧\n                (∀ j < i, (τ j ω, BlackScholesAmericanPutSharpCalendar.stock B r σ s (τ j ω) ω) ∉ stopSet j) ∧\n                  ((τ i ω, BlackScholesAmericanPutSharpCalendar.stock B r σ s (τ i ω) ω) ∈ stopSet i ∨ (↑i : ℕ) + 1 = k)"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.IsStop",
+      "type": "{Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → (Ω → NNReal) → Prop",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (τ : Ω → NNReal) =>\n  ∀ (t : NNReal), BlackScholesAmericanPutSharpCalendar.InFiltration P B t {ω : Ω | τ ω ≤ t}"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.KnownAt",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → (Ω → NNReal) → (Ω → NNReal) → Prop",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (τ X : Ω → NNReal) =>\n  ∀ (a t : NNReal), BlackScholesAmericanPutSharpCalendar.InFiltration P B t ({ω : Ω | X ω ≤ a} ∩ {ω : Ω | τ ω ≤ t})"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.Preset",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → NNReal → (k : ℕ) → (Fin k → Ω → NNReal) → Prop",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (T : NNReal) (k : ℕ)\n    (τ : Fin k → Ω → NNReal) =>\n  BlackScholesAmericanPutSharpCalendar.Adaptive P B T k τ ∧ ∀ (i : Fin k), ∃ (c : NNReal), ∀ (ω : Ω), τ i ω = c"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.adaptLoss",
+      "type": "{Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → ℕ → ℝ → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal) (k : ℕ)\n    (s : ℝ) =>\n  BlackScholesAmericanPutSharpCalendar.american P B r σ K T s -\n    BlackScholesAmericanPutSharpCalendar.bestValue P B r σ K s (BlackScholesAmericanPutSharpCalendar.Adaptive P B T k)"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.american",
+      "type": "{Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → ℝ → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal)\n    (s : ℝ) =>\n  sSup\n    {v : ℝ |\n      ∃ (τ : Ω → NNReal),\n        BlackScholesAmericanPutSharpCalendar.IsStop P B τ ∧\n          (∀ (ω : Ω), τ ω ≤ T) ∧ v = BlackScholesAmericanPutSharpCalendar.gain P B r σ K s τ}"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.bestValue",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → ℝ → {k : ℕ} → ((Fin k → Ω → NNReal) → Prop) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K s : ℝ) {k : ℕ}\n    (C : (Fin k → Ω → NNReal) → Prop) =>\n  sSup\n    {v : ℝ |\n      ∃ (τ : Fin k → Ω → NNReal) (θ : Ω → NNReal),\n        C τ ∧\n          BlackScholesAmericanPutSharpCalendar.IsExercise P B τ θ ∧\n            v = BlackScholesAmericanPutSharpCalendar.gain P B r σ K s θ}"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.boundary",
+      "type": "{Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → NNReal → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T t : NNReal) =>\n  sSup {x : ℝ | 0 < x ∧ BlackScholesAmericanPutSharpCalendar.american P B r σ K (T - t) x = K - x}"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.datesNeeded",
+      "type": "{Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → ℝ → ℝ → ℕ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal)\n    (s ε : ℝ) =>\n  sInf {k : ℕ | 1 ≤ k ∧ BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s ≤ ε * K}"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.gain",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → ℝ → (Ω → NNReal) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K s : ℝ)\n    (τ : Ω → NNReal) =>\n  ∫ (ω : Ω),\n    Real.exp (-r * ↑(τ ω)) *\n      BlackScholesAmericanPutSharpCalendar.putPay K (BlackScholesAmericanPutSharpCalendar.stock B r σ s (τ ω) ω) ∂P",
+      "value_typed": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K s : ℝ)\n    (τ : Ω → NNReal) =>\n  ∫ (ω : Ω),\n    Real.exp (-r * (↑(τ ω) : ℝ)) *\n      BlackScholesAmericanPutSharpCalendar.putPay K (BlackScholesAmericanPutSharpCalendar.stock B r σ s (τ ω) ω) ∂P"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.logDist",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → NNReal → ℝ → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T t : NNReal)\n    (x : ℝ) =>\n  σ⁻¹ * Real.log (x / BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T t)"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.presetDatesNeeded",
+      "type": "{Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → ℝ → ℝ → ℕ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal)\n    (s ε : ℝ) =>\n  sInf {k : ℕ | 1 ≤ k ∧ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ≤ ε * K}"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.presetLoss",
+      "type": "{Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → ℕ → ℝ → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal) (k : ℕ)\n    (s : ℝ) =>\n  BlackScholesAmericanPutSharpCalendar.american P B r σ K T s -\n    BlackScholesAmericanPutSharpCalendar.bestValue P B r σ K s (BlackScholesAmericanPutSharpCalendar.Preset P B T k)"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.putPay",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (K x : ℝ) => max (K - x) 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "BlackScholesAmericanPutSharpCalendar.ruleDate.eq_1",
+          "statement": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal) (s ζ : ℝ) (ξ : ℕ → ℝ) (k : ℕ) (x : Ω), BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k 0 x = 0"
+        },
+        {
+          "name": "BlackScholesAmericanPutSharpCalendar.ruleDate.eq_2",
+          "statement": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal) (s ζ : ℝ) (ξ : ℕ → ℝ) (k : ℕ) (x : Ω) (i : ℕ), BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k i.succ x = if i + 1 < k then BlackScholesAmericanPutSharpCalendar.ruleNext P B r σ K T ζ (ξ (k - (i + 1))) (BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k i x) (if i = 0 then s else BlackScholesAmericanPutSharpCalendar.stock B r σ s (BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k i x) x) else T"
+        }
+      ],
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.ruleDate",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → ℝ → ℝ → (ℕ → ℝ) → ℕ → ℕ → Ω → NNReal",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal)\n    (s ζ : ℝ) (ξ : ℕ → ℝ) (k x : ℕ) (x_1 : Ω) =>\n  Nat.brecOn (motive := fun (x : ℕ) => Ω → NNReal) x\n    (BlackScholesAmericanPutSharpCalendar.ruleDate._f P B r σ K T s ζ ξ k) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.ruleExercise",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → ℝ → ℝ → (ℕ → ℝ) → ℕ → Ω → NNReal",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal)\n    (s ζ : ℝ) (ξ : ℕ → ℝ) (k : ℕ) (ω : Ω) =>\n  BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k\n    (BlackScholesAmericanPutSharpCalendar.ruleIndex P B r σ K T s ζ ξ k ω) ω"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.ruleGaps",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → ℝ → ℝ → NNReal → ℝ → Set NNReal",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal)\n    (ζ ξ : ℝ) (t : NNReal) (y : ℝ) =>\n  {h : NNReal |\n    t + h ≤ T ∧\n      ↑h ≤ ξ * y ^ 2 ∧\n        σ⁻¹ *\n            Real.log\n              (BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T (t + h) /\n                BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T t) ≤\n          ζ * y}",
+      "value_typed": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal)\n    (ζ ξ : ℝ) (t : NNReal) (y : ℝ) =>\n  {h : NNReal |\n    t + h ≤ T ∧\n      (↑h : ℝ) ≤ ξ * y ^ 2 ∧\n        σ⁻¹ *\n            Real.log\n              (BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T (t + h) /\n                BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T t) ≤\n          ζ * y}"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.ruleIndex",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → ℝ → ℝ → (ℕ → ℝ) → ℕ → Ω → ℕ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal)\n    (s ζ : ℝ) (ξ : ℕ → ℝ) (k : ℕ) (ω : Ω) =>\n  sInf\n    {i : ℕ |\n      1 ≤ i ∧\n          i < k ∧\n            BlackScholesAmericanPutSharpCalendar.logDist P B r σ K T\n                (BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k i ω)\n                (BlackScholesAmericanPutSharpCalendar.stock B r σ s\n                  (BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k i ω) ω) ≤\n              0 ∨\n        i + 1 = k}"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.ruleNext",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → ℝ → ℝ → NNReal → ℝ → NNReal",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal)\n    (ζ ξ : ℝ) (t : NNReal) (x : ℝ) =>\n  if t < T ∧ 0 < BlackScholesAmericanPutSharpCalendar.logDist P B r σ K T t x then\n    t +\n      sSup\n        (BlackScholesAmericanPutSharpCalendar.ruleGaps P B r σ K T ζ ξ t\n          (BlackScholesAmericanPutSharpCalendar.logDist P B r σ K T t x))\n  else T"
+    },
+    {
+      "equations": [
+        {
+          "name": "BlackScholesAmericanPutSharpCalendar.stock.eq_1",
+          "statement": "∀ {Ω : Type u} (B : NNReal → Ω → ℝ) (r σ s : ℝ) (t : NNReal) (ω : Ω), BlackScholesAmericanPutSharpCalendar.stock B r σ s t ω = s * Real.exp ((r - σ ^ 2 / 2) * (↑t : ℝ) + σ * B t ω)"
+        }
+      ],
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.stock",
+      "type": "{Ω : Type u} → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → Ω → ℝ",
+      "value": "fun {Ω : Type u} (B : NNReal → Ω → ℝ) (r σ s : ℝ) (t : NNReal) (ω : Ω) =>\n  s * Real.exp ((r - σ ^ 2 / 2) * ↑t + σ * B t ω)",
+      "value_typed": "fun {Ω : Type u} (B : NNReal → Ω → ℝ) (r σ s : ℝ) (t : NNReal) (ω : Ω) =>\n  s * Real.exp ((r - σ ^ 2 / 2) * (↑t : ℝ) + σ * B t ω)"
+    },
+    {
+      "kind": "def",
+      "name": "BlackScholesAmericanPutSharpCalendar.waitRegion",
+      "type": "{Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → NNReal → Set ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (r σ K : ℝ) (T : NNReal) =>\n  {s : ℝ |\n    0 < s ∧\n      BlackScholesAmericanPutSharpCalendar.putPay K s < BlackScholesAmericanPutSharpCalendar.american P B r σ K T s}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.InFiltration",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_rate",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.american",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.bestValue",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.boundary",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.boundary",
+      "details": [
+        "HSub.hSub at NNReal"
+      ],
+      "kind": "truncating_sub"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.datesNeeded",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.dates_needed",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.dates_needed",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.exercise_boundary",
+      "details": [
+        "HSub.hSub at NNReal"
+      ],
+      "kind": "truncating_sub"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate",
+      "details": [
+        "Real.sqrt",
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.gain",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.logDist",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.logDist",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.presetDatesNeeded",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.preset_order",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.ruleGaps",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.ruleGaps",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.ruleIndex",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.ruleNext",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BlackScholesAmericanPutSharpCalendar.stock",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss",
+      "statement": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → ∀ (r σ K : ℝ) (T : NNReal), 0 < σ → 0 < K → 0 < T → (∀ (k : ℕ), 2 ≤ k → ∀ (s : ℝ), 0 < s → (BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s = 0 ↔ r ≤ 0 ∨ BlackScholesAmericanPutSharpCalendar.american P B r σ K T s = BlackScholesAmericanPutSharpCalendar.putPay K s)) ∧ (0 < r → ∀ (J : Set ℝ), IsCompact J → J ⊆ {s : ℝ | 0 < s ∧ BlackScholesAmericanPutSharpCalendar.putPay K s < BlackScholesAmericanPutSharpCalendar.american P B r σ K T s} → TendstoUniformlyOn (fun (k : ℕ) (s : ℝ) => Real.log (K / BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s) / √↑k) (fun (x : ℝ) => 1 / √8) Filter.atTop J) ∧ (0 < r → ∀ (s : ℝ), 0 < s → BlackScholesAmericanPutSharpCalendar.putPay K s < BlackScholesAmericanPutSharpCalendar.american P B r σ K T s → ∃ (c : ℝ) (C : ℝ), 0 < c ∧ 0 < C ∧ ∀ (k : ℕ), 1 ≤ k → c / ↑k ≤ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ∧ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ≤ C / ↑k)",
+      "statement_sha256": "e714c31a05f5183c3fb0aa9334ebaae529548fac42408aa4524b6cdd7ddbb72a",
+      "statement_typed": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → ∀ (r σ K : ℝ) (T : NNReal), 0 < σ → 0 < K → 0 < T → (∀ (k : ℕ), 2 ≤ k → ∀ (s : ℝ), 0 < s → (BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s = 0 ↔ r ≤ 0 ∨ BlackScholesAmericanPutSharpCalendar.american P B r σ K T s = BlackScholesAmericanPutSharpCalendar.putPay K s)) ∧ (0 < r → ∀ (J : Set ℝ), IsCompact J → J ⊆ {s : ℝ | 0 < s ∧ BlackScholesAmericanPutSharpCalendar.putPay K s < BlackScholesAmericanPutSharpCalendar.american P B r σ K T s} → TendstoUniformlyOn (fun (k : ℕ) (s : ℝ) => Real.log (K / BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s) / √(↑k : ℝ)) (fun (x : ℝ) => 1 / √8) Filter.atTop J) ∧ (0 < r → ∀ (s : ℝ), 0 < s → BlackScholesAmericanPutSharpCalendar.putPay K s < BlackScholesAmericanPutSharpCalendar.american P B r σ K T s → ∃ (c : ℝ) (C : ℝ), 0 < c ∧ 0 < C ∧ ∀ (k : ℕ), 1 ≤ k → c / (↑k : ℝ) ≤ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ∧ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ≤ C / (↑k : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "BlackScholesAmericanPutSharpCalendar.adaptive_rate",
+      "statement": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → ∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → (∀ (J : Set ℝ), IsCompact J → J ⊆ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T → TendstoUniformlyOn (fun (k : ℕ) (s : ℝ) => Real.log (K / BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s) / √↑k) (fun (x : ℝ) => 1 / √8) Filter.atTop J) ∧ ¬TendstoUniformlyOn (fun (k : ℕ) (s : ℝ) => Real.log (K / BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s) / √↑k) (fun (x : ℝ) => 1 / √8) Filter.atTop (BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T) ∧ ∀ (k : ℕ), 2 ≤ k → Filter.Tendsto (BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k) (nhdsWithin (BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T 0) (Set.Ioi (BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T 0))) (nhds 0) ∧ Filter.Tendsto (BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k) Filter.atTop (nhds 0)",
+      "statement_sha256": "0fa80bd77a08eb7f389e50d1db759161b1b40c5b1033a1f723de9b3bc89abeae",
+      "statement_typed": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → ∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → (∀ (J : Set ℝ), IsCompact J → J ⊆ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T → TendstoUniformlyOn (fun (k : ℕ) (s : ℝ) => Real.log (K / BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s) / √(↑k : ℝ)) (fun (x : ℝ) => 1 / √8) Filter.atTop J) ∧ ¬TendstoUniformlyOn (fun (k : ℕ) (s : ℝ) => Real.log (K / BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s) / √(↑k : ℝ)) (fun (x : ℝ) => 1 / √8) Filter.atTop (BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T) ∧ ∀ (k : ℕ), 2 ≤ k → Filter.Tendsto (BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k) (nhdsWithin (BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T 0) (Set.Ioi (BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T 0))) (nhds 0) ∧ Filter.Tendsto (BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k) Filter.atTop (nhds 0)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "BlackScholesAmericanPutSharpCalendar.dates_needed",
+      "statement": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → ∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → (∀ s ∈ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T, ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (k : ℕ), 1 ≤ k ∧ BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s ≤ ε * K) ∧ ∀ (J : Set ℝ), IsCompact J → J ⊆ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T → TendstoUniformlyOn (fun (ε s : ℝ) => ↑(BlackScholesAmericanPutSharpCalendar.datesNeeded P B r σ K T s ε) / Real.log (1 / ε) ^ 2) (fun (x : ℝ) => 8) (nhdsWithin 0 (Set.Ioi 0)) J",
+      "statement_sha256": "33f3b0e89655b400511c354fb3aecad0416fa7d3dc367ebf0d5b094807e875ea",
+      "statement_typed": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → ∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → (∀ s ∈ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T, ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (k : ℕ), 1 ≤ k ∧ BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s ≤ ε * K) ∧ ∀ (J : Set ℝ), IsCompact J → J ⊆ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T → TendstoUniformlyOn (fun (ε s : ℝ) => (↑(BlackScholesAmericanPutSharpCalendar.datesNeeded P B r σ K T s ε) : ℝ) / Real.log (1 / ε) ^ 2) (fun (x : ℝ) => 8) (nhdsWithin 0 (Set.Ioi 0)) J"
+    },
+    {
+      "name": "BlackScholesAmericanPutSharpCalendar.exercise_boundary",
+      "statement": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → ∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → (∀ t < T, 0 < BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T t ∧ BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T t < K) ∧ BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T T = K ∧ MonotoneOn (BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T) (Set.Iic T) ∧ ContinuousOn (BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T) (Set.Iic T) ∧ (∀ t < T, ∀ (x : ℝ), 0 < x → (BlackScholesAmericanPutSharpCalendar.american P B r σ K (T - t) x = BlackScholesAmericanPutSharpCalendar.putPay K x ↔ x ≤ BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T t)) ∧ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T = Set.Ioi (BlackScholesAmericanPutSharpCalendar.boundary P B r σ K T 0)",
+      "statement_sha256": "4ca6b43b7175c739eb67d0648150115eb687d55844622e751a5b481a2d2fbcbd"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate",
+      "statement": "∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (ζ : ℝ), 0 < ζ ∧ ζ ≤ 1 / 8 ∧ ∃ (ξ : ℕ → ℝ), (∀ (n : ℕ), 0 < ξ n ∧ ξ n < 1) ∧ ∀ (J : Set ℝ), IsCompact J → ∃ (k₀ : ℕ), ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → J ⊆ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T → (∀ (n : ℕ) (t : NNReal) (y : ℝ), t < T → 0 < y → IsGreatest (BlackScholesAmericanPutSharpCalendar.ruleGaps P B r σ K T ζ (ξ n) t y) (sSup (BlackScholesAmericanPutSharpCalendar.ruleGaps P B r σ K T ζ (ξ n) t y))) ∧ ∀ s ∈ J, ∀ (k : ℕ), 2 ≤ k → (BlackScholesAmericanPutSharpCalendar.Adaptive P B T k fun (i : Fin k) (ω : Ω) => BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k (↑i + 1) ω) ∧ BlackScholesAmericanPutSharpCalendar.IsExercise P B (fun (i : Fin k) (ω : Ω) => BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k (↑i + 1) ω) (BlackScholesAmericanPutSharpCalendar.ruleExercise P B r σ K T s ζ ξ k) ∧ BlackScholesAmericanPutSharpCalendar.IsMarkovPolicy B r σ s (fun (i : Fin k) (ω : Ω) => BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k (↑i + 1) ω) (BlackScholesAmericanPutSharpCalendar.ruleExercise P B r σ K T s ζ ξ k) ∧ (k₀ ≤ k → BlackScholesAmericanPutSharpCalendar.american P B r σ K T s - BlackScholesAmericanPutSharpCalendar.gain P B r σ K s (BlackScholesAmericanPutSharpCalendar.ruleExercise P B r σ K T s ζ ξ k) ≤ K * Real.exp (-((1 - ε) * √(↑k / 8))))",
+      "statement_sha256": "13b588353d7296946d9551393d9bd34256af75493b8f70fa5a49b1908d1a4424",
+      "statement_typed": "∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (ζ : ℝ), 0 < ζ ∧ ζ ≤ 1 / 8 ∧ ∃ (ξ : ℕ → ℝ), (∀ (n : ℕ), 0 < ξ n ∧ ξ n < 1) ∧ ∀ (J : Set ℝ), IsCompact J → ∃ (k₀ : ℕ), ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → J ⊆ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T → (∀ (n : ℕ) (t : NNReal) (y : ℝ), t < T → 0 < y → IsGreatest (BlackScholesAmericanPutSharpCalendar.ruleGaps P B r σ K T ζ (ξ n) t y) (sSup (BlackScholesAmericanPutSharpCalendar.ruleGaps P B r σ K T ζ (ξ n) t y))) ∧ ∀ s ∈ J, ∀ (k : ℕ), 2 ≤ k → (BlackScholesAmericanPutSharpCalendar.Adaptive P B T k fun (i : Fin k) (ω : Ω) => BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k ((↑i : ℕ) + 1) ω) ∧ BlackScholesAmericanPutSharpCalendar.IsExercise P B (fun (i : Fin k) (ω : Ω) => BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k ((↑i : ℕ) + 1) ω) (BlackScholesAmericanPutSharpCalendar.ruleExercise P B r σ K T s ζ ξ k) ∧ BlackScholesAmericanPutSharpCalendar.IsMarkovPolicy B r σ s (fun (i : Fin k) (ω : Ω) => BlackScholesAmericanPutSharpCalendar.ruleDate P B r σ K T s ζ ξ k ((↑i : ℕ) + 1) ω) (BlackScholesAmericanPutSharpCalendar.ruleExercise P B r σ K T s ζ ξ k) ∧ (k₀ ≤ k → BlackScholesAmericanPutSharpCalendar.american P B r σ K T s - BlackScholesAmericanPutSharpCalendar.gain P B r σ K s (BlackScholesAmericanPutSharpCalendar.ruleExercise P B r σ K T s ζ ξ k) ≤ K * Real.exp (-((1 - ε) * √((↑k : ℝ) / 8))))"
+    },
+    {
+      "name": "BlackScholesAmericanPutSharpCalendar.markov_policy_optimal",
+      "statement": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → ∀ (r σ K : ℝ) (T : NNReal), 0 < σ → 0 < K → 0 < T → ∀ (s : ℝ), 0 < s → ∀ (k : ℕ), 1 ≤ k → ∃ (τ : Fin k → Ω → NNReal) (θ : Ω → NNReal), BlackScholesAmericanPutSharpCalendar.Adaptive P B T k τ ∧ BlackScholesAmericanPutSharpCalendar.IsExercise P B τ θ ∧ BlackScholesAmericanPutSharpCalendar.IsMarkovPolicy B r σ s τ θ ∧ BlackScholesAmericanPutSharpCalendar.gain P B r σ K s θ = BlackScholesAmericanPutSharpCalendar.bestValue P B r σ K s (BlackScholesAmericanPutSharpCalendar.Adaptive P B T k) ∧ ∀ (τ' : Fin k → Ω → NNReal) (θ' : Ω → NNReal), BlackScholesAmericanPutSharpCalendar.Adaptive P B T k τ' → BlackScholesAmericanPutSharpCalendar.IsExercise P B τ' θ' → BlackScholesAmericanPutSharpCalendar.gain P B r σ K s θ' ≤ BlackScholesAmericanPutSharpCalendar.gain P B r σ K s θ",
+      "statement_sha256": "2eaac9d06d90e9fcf1982bd935adcfe2e8fb921ce9337547894d93a72350b488"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "BlackScholesAmericanPutSharpCalendar.preset_order",
+      "statement": "∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → ∀ (s : ℝ), 0 < s → ∃ (c : ℝ) (c' : ℝ) (C' : ℝ), 0 < c ∧ 0 < c' ∧ 0 < C' ∧ ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → BlackScholesAmericanPutSharpCalendar.putPay K s < BlackScholesAmericanPutSharpCalendar.american P B r σ K T s → (∀ (k : ℕ), 1 ≤ k → c / ↑k ≤ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ∧ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ≤ r * K * ↑T / ↑k) ∧ ∀ (ε : ℝ), 0 < ε → ε < 1 → (∃ (k : ℕ), 1 ≤ k ∧ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ≤ ε * K) ∧ c' / ε ≤ ↑(BlackScholesAmericanPutSharpCalendar.presetDatesNeeded P B r σ K T s ε) ∧ ↑(BlackScholesAmericanPutSharpCalendar.presetDatesNeeded P B r σ K T s ε) ≤ C' / ε",
+      "statement_sha256": "306845197c667efd7d73f3a604efef1dc3f4b8c2801c920497bddfaaab1035f5",
+      "statement_typed": "∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → ∀ (s : ℝ), 0 < s → ∃ (c : ℝ) (c' : ℝ) (C' : ℝ), 0 < c ∧ 0 < c' ∧ 0 < C' ∧ ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → BlackScholesAmericanPutSharpCalendar.putPay K s < BlackScholesAmericanPutSharpCalendar.american P B r σ K T s → (∀ (k : ℕ), 1 ≤ k → c / (↑k : ℝ) ≤ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ∧ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ≤ r * K * (↑T : ℝ) / (↑k : ℝ)) ∧ ∀ (ε : ℝ), 0 < ε → ε < 1 → (∃ (k : ℕ), 1 ≤ k ∧ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s ≤ ε * K) ∧ c' / ε ≤ (↑(BlackScholesAmericanPutSharpCalendar.presetDatesNeeded P B r σ K T s ε) : ℝ) ∧ (↑(BlackScholesAmericanPutSharpCalendar.presetDatesNeeded P B r σ K T s ε) : ℝ) ≤ C' / ε"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "BlackScholesAmericanPutSharpCalendar.schedule_lower_bound",
+      "statement": "∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → ∀ (J : Set ℝ), IsCompact J → ∀ (δ : ℝ), 0 < δ → δ < 1 → ∃ (Λ₀ : ℝ), ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → J ⊆ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T → ∀ s ∈ J, ∀ (k : ℕ), 1 ≤ k → ∀ (Λ : ℝ), Λ₀ ≤ Λ → ∀ (τ : Fin k → Ω → NNReal) (θ : Ω → NNReal), BlackScholesAmericanPutSharpCalendar.Adaptive P B T k τ → BlackScholesAmericanPutSharpCalendar.IsExercise P B τ θ → BlackScholesAmericanPutSharpCalendar.american P B r σ K T s - BlackScholesAmericanPutSharpCalendar.gain P B r σ K s θ ≤ K * Real.exp (-Λ) → (8 - δ) * Λ ^ 2 ≤ ↑k",
+      "statement_sha256": "c9b042dd31b5c58c5031b8dab737b9dc9b8f2e3603a1f8975bd472432c4f4788",
+      "statement_typed": "∀ (r σ K : ℝ) (T : NNReal), 0 < r → 0 < σ → 0 < K → 0 < T → ∀ (J : Set ℝ), IsCompact J → ∀ (δ : ℝ), 0 < δ → δ < 1 → ∃ (Λ₀ : ℝ), ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → J ⊆ BlackScholesAmericanPutSharpCalendar.waitRegion P B r σ K T → ∀ s ∈ J, ∀ (k : ℕ), 1 ≤ k → ∀ (Λ : ℝ), Λ₀ ≤ Λ → ∀ (τ : Fin k → Ω → NNReal) (θ : Ω → NNReal), BlackScholesAmericanPutSharpCalendar.Adaptive P B T k τ → BlackScholesAmericanPutSharpCalendar.IsExercise P B τ θ → BlackScholesAmericanPutSharpCalendar.american P B r σ K T s - BlackScholesAmericanPutSharpCalendar.gain P B r σ K s θ ≤ K * Real.exp (-Λ) → (8 - δ) * Λ ^ 2 ≤ (↑k : ℝ)"
+    },
+    {
+      "name": "BlackScholesAmericanPutSharpCalendar.zero_loss_classification",
+      "statement": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ), ProbabilityTheory.IsBrownianReal B P → ∀ (r σ K : ℝ) (T : NNReal), 0 < σ → 0 < K → 0 < T → ∀ (s : ℝ), 0 < s → (∀ (τ : Fin 1 → Ω → NNReal), BlackScholesAmericanPutSharpCalendar.Adaptive P B T 1 τ ↔ ∀ (i : Fin 1) (ω : Ω), τ i ω = T) ∧ (BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T 1 s = BlackScholesAmericanPutSharpCalendar.american P B r σ K T s - BlackScholesAmericanPutSharpCalendar.gain P B r σ K s fun (x : Ω) => T) ∧ (BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T 1 s = BlackScholesAmericanPutSharpCalendar.american P B r σ K T s - BlackScholesAmericanPutSharpCalendar.gain P B r σ K s fun (x : Ω) => T) ∧ (BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T 1 s = 0 ↔ r ≤ 0) ∧ (∀ (k : ℕ), 1 ≤ k → 0 ≤ BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s ∧ BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s ≤ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s) ∧ ∀ (k : ℕ), 2 ≤ k → (BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s = 0 ↔ r ≤ 0 ∨ BlackScholesAmericanPutSharpCalendar.american P B r σ K T s = BlackScholesAmericanPutSharpCalendar.putPay K s) ∧ (BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s = 0 ↔ r ≤ 0 ∨ BlackScholesAmericanPutSharpCalendar.american P B r σ K T s = BlackScholesAmericanPutSharpCalendar.putPay K s) ∧ (0 < r → BlackScholesAmericanPutSharpCalendar.putPay K s < BlackScholesAmericanPutSharpCalendar.american P B r σ K T s → 0 < BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s ∧ BlackScholesAmericanPutSharpCalendar.adaptLoss P B r σ K T k s ≤ BlackScholesAmericanPutSharpCalendar.presetLoss P B r σ K T k s)",
+      "statement_sha256": "4cb8c1565f9f5d7c0daa161040cfa54bf5e88c1ebc7cd4b66b45a468c5c3eeee"
+    }
+  ]
+}

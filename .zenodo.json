@@ -1,0 +1,103 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Black-Scholes puts with k exercise dates chosen one at a time: zero-loss cases and the exact exponential rate",
+  "description": "Let an American put be exercised only at k dates, expiry included, each next date being picked at the current one. The model is Black-Scholes with constant real rate r and no dividends. The volatility sigma, strike K, expiry T and starting price s are positive. Let D_k be the American value minus the best value with k such dates. For k >= 2, D_k = 0 exactly when r <= 0 or immediate exercise is optimal at the start. Otherwise D_k = K exp(-(1+o(1)) sqrt(k/8)) as k tends to infinity, uniformly on compact sets of such prices s. The constant 8 is universal. For each 0<eps<1 an explicit rule loses at most K exp(-(1-eps)sqrt(k/8)) for large k. In the same case, for k dates all fixed in advance, the least loss is between c/k and rKT/k for every k >= 1, where c > 0 does not depend on k. Lean proves 9 of 9 compared theorems without assuming any cited result. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "American put",
+    "Black-Scholes model",
+    "optimal stopping",
+    "Bermudan options",
+    "exercise boundary",
+    "math.PR",
+    "q-fin.PR",
+    "math.OC",
+    "MSC 2020: 60G40",
+    "MSC 2020: 91G20",
+    "MSC 2020: 60J65"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/black-scholes-american-put-sharp-calendar-loss-synthesis",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2109.15157",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:math/0505241",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1212.4717",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1601.01276",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1705.06567",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1901.04884",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1905.13407",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1909.07319",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2503.18779",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2606.17545",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1080/07474946.2018.1427973",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1239/aap/1189518637",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3390/math13020213",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

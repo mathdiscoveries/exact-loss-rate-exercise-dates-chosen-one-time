@@ -1,0 +1,232 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "805276eea86ed56d49074c8ad147a24c022311a8c296f5e339ef5885ec4547ac",
+    "lake-manifest.json": "09fc8ca05790969d7ca6ac73deab5b88880e069b0937001d1da5ba882ab7a7ed",
+    "lakefile.toml": "cd9dc0c93e0c42ff650aa25942aaadb3b1bf66557c6e7c4096e91912e21d1c51",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "cce2741783139fd08094d35067397104e6185a50f98b59c85cf9bbe695844c7b",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.InFiltration",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.adaptive_rate",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.american",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.bestValue",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.boundary",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.boundary",
+        "details": [
+          "HSub.hSub at NNReal"
+        ],
+        "kind": "truncating_sub"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.datesNeeded",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.dates_needed",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.dates_needed",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.exercise_boundary",
+        "details": [
+          "HSub.hSub at NNReal"
+        ],
+        "kind": "truncating_sub"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate",
+        "details": [
+          "Real.sqrt",
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.gain",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.logDist",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.logDist",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.presetDatesNeeded",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.preset_order",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.ruleGaps",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.ruleGaps",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.ruleIndex",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.ruleNext",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "BlackScholesAmericanPutSharpCalendar.stock",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss": "∃ (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (_ : ProbabilityTheory.IsBrownianReal B P) (r : ℝ) (σ : ℝ) (K : ℝ) (T : NNReal) (_ : 0 < σ) (_ : 0 < K) (_ : 0 < T), True",
+      "BlackScholesAmericanPutSharpCalendar.adaptive_rate": "∃ (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (_ : ProbabilityTheory.IsBrownianReal B P) (r : ℝ) (σ : ℝ) (K : ℝ) (T : NNReal) (_ : 0 < r) (_ : 0 < σ) (_ : 0 < K) (_ : 0 < T), True",
+      "BlackScholesAmericanPutSharpCalendar.dates_needed": "∃ (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (_ : ProbabilityTheory.IsBrownianReal B P) (r : ℝ) (σ : ℝ) (K : ℝ) (T : NNReal) (_ : 0 < r) (_ : 0 < σ) (_ : 0 < K) (_ : 0 < T), True",
+      "BlackScholesAmericanPutSharpCalendar.exercise_boundary": "∃ (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (_ : ProbabilityTheory.IsBrownianReal B P) (r : ℝ) (σ : ℝ) (K : ℝ) (T : NNReal) (_ : 0 < r) (_ : 0 < σ) (_ : 0 < K) (_ : 0 < T), True",
+      "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate": "∃ (r : ℝ) (σ : ℝ) (K : ℝ) (T : NNReal) (_ : 0 < r) (_ : 0 < σ) (_ : 0 < K) (_ : 0 < T) (ε : ℝ) (_ : 0 < ε) (_ : ε < 1), True",
+      "BlackScholesAmericanPutSharpCalendar.markov_policy_optimal": "∃ (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (_ : ProbabilityTheory.IsBrownianReal B P) (r : ℝ) (σ : ℝ) (K : ℝ) (T : NNReal) (_ : 0 < σ) (_ : 0 < K) (_ : 0 < T) (s : ℝ) (_ : 0 < s) (k : ℕ) (_ : 1 ≤ k), True",
+      "BlackScholesAmericanPutSharpCalendar.preset_order": "∃ (r : ℝ) (σ : ℝ) (K : ℝ) (T : NNReal) (_ : 0 < r) (_ : 0 < σ) (_ : 0 < K) (_ : 0 < T) (s : ℝ) (_ : 0 < s), True",
+      "BlackScholesAmericanPutSharpCalendar.schedule_lower_bound": "∃ (r : ℝ) (σ : ℝ) (K : ℝ) (T : NNReal) (_ : 0 < r) (_ : 0 < σ) (_ : 0 < K) (_ : 0 < T) (J : Set ℝ) (_ : IsCompact J) (δ : ℝ) (_ : 0 < δ) (_ : δ < 1), True",
+      "BlackScholesAmericanPutSharpCalendar.zero_loss_classification": "∃ (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (B : NNReal → Ω → ℝ) (_ : ProbabilityTheory.IsBrownianReal B P) (r : ℝ) (σ : ℝ) (K : ℝ) (T : NNReal) (_ : 0 < σ) (_ : 0 < K) (_ : 0 < T) (s : ℝ) (_ : 0 < s), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "BlackScholesAmericanPutSharpCalendar.adaptive_calendar_loss": "e714c31a05f5183c3fb0aa9334ebaae529548fac42408aa4524b6cdd7ddbb72a",
+      "BlackScholesAmericanPutSharpCalendar.adaptive_rate": "0fa80bd77a08eb7f389e50d1db759161b1b40c5b1033a1f723de9b3bc89abeae",
+      "BlackScholesAmericanPutSharpCalendar.dates_needed": "33f3b0e89655b400511c354fb3aecad0416fa7d3dc367ebf0d5b094807e875ea",
+      "BlackScholesAmericanPutSharpCalendar.exercise_boundary": "4ca6b43b7175c739eb67d0648150115eb687d55844622e751a5b481a2d2fbcbd",
+      "BlackScholesAmericanPutSharpCalendar.explicit_rule_attains_rate": "13b588353d7296946d9551393d9bd34256af75493b8f70fa5a49b1908d1a4424",
+      "BlackScholesAmericanPutSharpCalendar.markov_policy_optimal": "2eaac9d06d90e9fcf1982bd935adcfe2e8fb921ce9337547894d93a72350b488",
+      "BlackScholesAmericanPutSharpCalendar.preset_order": "306845197c667efd7d73f3a604efef1dc3f4b8c2801c920497bddfaaab1035f5",
+      "BlackScholesAmericanPutSharpCalendar.schedule_lower_bound": "c9b042dd31b5c58c5031b8dab737b9dc9b8f2e3603a1f8975bd472432c4f4788",
+      "BlackScholesAmericanPutSharpCalendar.zero_loss_classification": "4cb8c1565f9f5d7c0daa161040cfa54bf5e88c1ebc7cd4b66b45a468c5c3eeee"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "BlackScholesAmericanPutSharpCalendar"
+}
