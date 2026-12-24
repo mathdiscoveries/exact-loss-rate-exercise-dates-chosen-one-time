@@ -29,7 +29,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://mathdiscoveries.org/results/black-scholes-american-put-sharp-calendar-loss-synthesis",
+      "identifier": "https://mathdiscoveries.org/results/exact-loss-rate-exercise-dates-chosen-one-time",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
@@ -97,6 +97,11 @@
       "identifier": "10.3390/math13020213",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.3934/dcdsb.2012.17.1751",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

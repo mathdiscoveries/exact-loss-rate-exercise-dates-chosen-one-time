@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Black-Scholes puts with k exercise dates chosen one at a time: zero-loss cases and the exact exponential rate"
-  description: "Let an American put be exercised only at k dates, expiry included, each next date being picked at the current one. The model is Black-Scholes with constant real rate r and no dividends. The volatility sigma, strike K, expiry T and starting price s are positive. Let D_k be the American value minus the best value with k such dates. For k >= 2, D_k = 0 exactly when r <= 0 or immediate exercise is optimal at the start. Otherwise D_k = K exp(-(1+o(1)) sqrt(k/8)) as k tends to infinity, uniformly on compact sets of such prices s. The constant 8 is universal. For each 0<eps<1 an explicit rule loses at most K exp(-(1-eps)sqrt(k/8)) for large k. In the same case, for k dates all fixed in advance, the least loss is between c/k and rKT/k for every k >= 1, where c > 0 does not depend on k. Lean proves 9 of 9 compared theorems without assuming any cited result. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/black-scholes-american-put-sharp-calendar-loss-synthesis"
+  description: "Let an American put be exercised only at k dates, expiry included, each next date being picked at the current one. The model is Black-Scholes with constant real rate r and no dividends. The volatility sigma, strike K, expiry T and starting price s are positive. Let D_k be the American value minus the best value with k such dates. For k >= 2, D_k = 0 exactly when r <= 0 or immediate exercise is optimal at the start. Otherwise D_k = K exp(-(1+o(1)) sqrt(k/8)) as k tends to infinity, uniformly on compact sets of such prices s. The constant 8 is universal. For each 0<eps<1 an explicit rule loses at most K exp(-(1-eps)sqrt(k/8)) for large k. In the same case, for k dates all fixed in advance, the least loss is between c/k and rKT/k for every k >= 1, where c > 0 does not depend on k. Lean proves 9 of 9 compared theorems without assuming any cited result. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/exact-loss-rate-exercise-dates-chosen-one-time"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -18,9 +18,9 @@ sources:
   - title: "Black-Scholes puts with k exercise dates chosen one at a time: zero-loss cases and the exact exponential rate"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/black-scholes-american-put-sharp-calendar-loss-synthesis"
+    id: "https://mathdiscoveries.org/results/exact-loss-rate-exercise-dates-chosen-one-time"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/black-scholes-american-put-sharp-calendar-loss-synthesis"
+    location: "https://mathdiscoveries.org/results/exact-loss-rate-exercise-dates-chosen-one-time"
     relationship: other
     author_endorsement: participated
     note: "The result page with the statement and the written proof. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
@@ -83,82 +83,120 @@ sources:
     author_endorsement: n/a
     note: "A textbook construction. It supplies the Brownian motion used by the witnesses in Sanity.lean."
   - title: "Quickest Detection with Discretely Controlled Observations"
+    authors: ["E. Bayraktar", "R. Kravitz"]
     id: "arXiv:1212.4717"
     type: paper
     location: "https://arxiv.org/abs/1212.4717"
     relationship: background
     author_endorsement: n/a
-    note: "Observation times may depend on the past. The risk is a detection delay and a false-alarm probability."
+    note: "Published or posted in 2012. Observation times may depend on the past. The risk is a detection delay and a false-alarm probability."
   - title: "Adaptive Approximation of the Minimum of Brownian Motion"
+    authors: ["J. M. Calvin", "M. Hefter", "A. Herzwurm"]
     id: "arXiv:1601.01276"
     type: paper
     location: "https://arxiv.org/abs/1601.01276"
     relationship: background
     author_endorsement: n/a
-    note: "Adaptive sampling of a Brownian path to estimate its minimum."
+    note: "Published or posted in 2017. Adaptive sampling of a Brownian path to estimate its minimum."
   - title: "Controlling the time discretization bias for the supremum of Brownian Motion"
+    authors: ["K. Bisewski", "D. Crommelin", "M. Mandjes"]
     id: "arXiv:1705.06567"
     type: paper
     location: "https://arxiv.org/abs/1705.06567"
     relationship: background
     author_endorsement: n/a
-    note: "Threshold crossing probabilities for a Brownian maximum."
+    note: "Published or posted in 2017. Threshold crossing probabilities for a Brownian maximum."
   - title: "Optimistic optimization of a Brownian"
+    authors: ["J.-B. Grill", "M. Valko", "R. Munos"]
     id: "arXiv:1901.04884"
     type: paper
     location: "https://arxiv.org/abs/1901.04884"
     relationship: background
     author_endorsement: n/a
-    note: "Locating the maximum of a Brownian path with high probability."
+    note: "Published or posted in 2019. Locating the maximum of a Brownian path with high probability."
   - title: "A simple and efficient numerical method for pricing discretely monitored early-exercise options"
+    authors: ["M. Huang", "G. Luo"]
     id: "arXiv:1905.13407"
     type: paper
     location: "https://arxiv.org/abs/1905.13407"
     relationship: background
     author_endorsement: n/a
-    note: "A quadrature method for discretely monitored contracts."
+    note: "Published or posted in 2019. A quadrature method for discretely monitored contracts."
   - title: "An SFP--FCC Method for Pricing and Hedging Early-exercise Options under Lévy Processes"
+    authors: ["T. L. Chan"]
     id: "arXiv:1909.07319"
     type: paper
     location: "https://arxiv.org/abs/1909.07319"
     relationship: background
     author_endorsement: n/a
-    note: "Numerical valuation of early-exercise options."
+    note: "Published or posted in 2019. Numerical valuation of early-exercise options."
   - title: "Asymptotics of the quantization problem on metric measure spaces"
+    authors: ["A. D. Aydin"]
     id: "arXiv:2503.18779"
     type: paper
     location: "https://arxiv.org/abs/2503.18779"
     relationship: background
     author_endorsement: n/a
-    note: "Approximation error in the Wasserstein distance."
+    note: "Published or posted in 2025. Approximation error in the Wasserstein distance."
   - title: "Continuous-time Optimal Stopping through Deep Reinforcement Learning"
+    authors: ["C. Borsa", "M. Ludkovski"]
     id: "arXiv:2606.17545"
     type: paper
     location: "https://arxiv.org/abs/2606.17545"
     relationship: background
     author_endorsement: n/a
-    note: "Training samples concentrated near the stopping boundary."
+    note: "Published or posted in 2026. Training samples concentrated near the stopping boundary."
   - title: "Sequential testing of a Wiener process with costly observations"
+    authors: ["H. Dyrssen", "E. Ekström"]
     id: "doi:10.1080/07474946.2018.1427973"
     type: paper
     location: "https://doi.org/10.1080/07474946.2018.1427973"
     relationship: background
     author_endorsement: n/a
-    note: "Sequential testing in which each observation has a cost."
+    note: "Published or posted in 2018. Sequential testing in which each observation has a cost."
   - title: "Corrected random walk approximations to free boundary problems in optimal stopping"
+    authors: ["T. L. Lai", "Y. C. Yao", "F. AitSahlia"]
     id: "doi:10.1239/aap/1189518637"
     type: paper
     location: "https://doi.org/10.1239/aap/1189518637"
     relationship: background
     author_endorsement: n/a
-    note: "Corrections between discrete and continuous stopping boundaries."
+    note: "Published or posted in 2007. Corrections between discrete and continuous stopping boundaries."
   - title: "Convergence Speed of Bermudan, Randomized Bermudan, and Canadian Options"
+    authors: ["G. Leduc"]
     id: "doi:10.3390/math13020213"
     type: paper
     location: "https://doi.org/10.3390/math13020213"
     relationship: background
     author_endorsement: n/a
-    note: "Corollary 1 is an upper bound of order 1/n for n equally spaced dates."
+    note: "Published or posted in 2025. Corollary 1 is an upper bound of order 1/n for n equally spaced dates."
+
+  - title: "A simple and numerically efficient valuation method for American puts using a modified Geske-Johnson approach"
+    authors: ["D. S. Bunch", "H. Johnson"]
+    id: "https://ideas.repec.org/a/bla/jfinan/v47y1992i2p809-16.html"
+    type: "paper"
+    location: "Abstract"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "1992. Choosing exercise times in a numerical approximation."
+
+  - title: "On the American Option Problem"
+    authors: ["G. Peskir"]
+    id: "https://personalpages.manchester.ac.uk/staff/goran.peskir/american.pdf"
+    type: "paper"
+    location: "Section 2, (2.13) to (2.18)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "2005. American put boundary and early exercise premium."
+
+  - title: "Regularity of the free boundary for the American put option"
+    authors: ["X. Chen", "H. Cheng"]
+    id: "10.3934/dcdsb.2012.17.1751"
+    type: "paper"
+    location: "Abstract"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "2012. Boundary regularity away from expiry."
 
 lean:
   version: "leanprover/lean4:v4.35.0"

@@ -68,17 +68,20 @@ No limit of `k P_k` and no remainder term in the rate is claimed. In `zero_loss_
 - **Howison**, *"A matched asymptotic expansions approach to continuity corrections for discretely sampled options. Part 2: Bermudan options"* (https://people.maths.ox.ac.uk/howison/papers/discbermudan.pdf, Section 3.4). Equally spaced exercise dates, with losses of order 1/k.
 - **Dupuis and Wang**, *"On the convergence from discrete to continuous time in an optimal stopping problem"* (https://arxiv.org/abs/math/0505241). Regular grids of dates with infinite horizon.
 - **Lévy and Ciesielski**, *"The Levy-Ciesielski construction of Brownian motion"* (Levy-Ciesielski construction). A textbook construction. It supplies the Brownian motion used by the witnesses in Sanity.lean.
-- *"Quickest Detection with Discretely Controlled Observations"* (arXiv:1212.4717). Observation times may depend on the past. The risk is a detection delay and a false-alarm probability.
-- *"Adaptive Approximation of the Minimum of Brownian Motion"* (arXiv:1601.01276). Adaptive sampling of a Brownian path to estimate its minimum.
-- *"Controlling the time discretization bias for the supremum of Brownian Motion"* (arXiv:1705.06567). Threshold crossing probabilities for a Brownian maximum.
-- *"Optimistic optimization of a Brownian"* (arXiv:1901.04884). Locating the maximum of a Brownian path with high probability.
-- *"A simple and efficient numerical method for pricing discretely monitored early-exercise options"* (arXiv:1905.13407). A quadrature method for discretely monitored contracts.
-- *"An SFP--FCC Method for Pricing and Hedging Early-exercise Options under Lévy Processes"* (arXiv:1909.07319). Numerical valuation of early-exercise options.
-- *"Asymptotics of the quantization problem on metric measure spaces"* (arXiv:2503.18779). Approximation error in the Wasserstein distance.
-- *"Continuous-time Optimal Stopping through Deep Reinforcement Learning"* (arXiv:2606.17545). Training samples concentrated near the stopping boundary.
-- *"Sequential testing of a Wiener process with costly observations"* (doi:10.1080/07474946.2018.1427973). Sequential testing in which each observation has a cost.
-- *"Corrected random walk approximations to free boundary problems in optimal stopping"* (doi:10.1239/aap/1189518637). Corrections between discrete and continuous stopping boundaries.
-- *"Convergence Speed of Bermudan, Randomized Bermudan, and Canadian Options"* (doi:10.3390/math13020213). Corollary 1 is an upper bound of order 1/n for n equally spaced dates.
+- **E. Bayraktar and R. Kravitz** (2012), *"Quickest Detection with Discretely Controlled Observations"* (arXiv:1212.4717). Observation times may depend on the past. The risk is a detection delay and a false-alarm probability.
+- **J. M. Calvin, M. Hefter and A. Herzwurm** (2017), *"Adaptive Approximation of the Minimum of Brownian Motion"* (arXiv:1601.01276). Adaptive sampling of a Brownian path to estimate its minimum.
+- **K. Bisewski, D. Crommelin and M. Mandjes** (2017), *"Controlling the time discretization bias for the supremum of Brownian Motion"* (arXiv:1705.06567). Threshold crossing probabilities for a Brownian maximum.
+- **J.-B. Grill, M. Valko and R. Munos** (2019), *"Optimistic optimization of a Brownian"* (arXiv:1901.04884). Locating the maximum of a Brownian path with high probability.
+- **M. Huang and G. Luo** (2019), *"A simple and efficient numerical method for pricing discretely monitored early-exercise options"* (arXiv:1905.13407). A quadrature method for discretely monitored contracts.
+- **T. L. Chan** (2019), *"An SFP--FCC Method for Pricing and Hedging Early-exercise Options under Lévy Processes"* (arXiv:1909.07319). Numerical valuation of early-exercise options.
+- **A. D. Aydin** (2025), *"Asymptotics of the quantization problem on metric measure spaces"* (arXiv:2503.18779). Approximation error in the Wasserstein distance.
+- **C. Borsa and M. Ludkovski** (2026), *"Continuous-time Optimal Stopping through Deep Reinforcement Learning"* (arXiv:2606.17545). Training samples concentrated near the stopping boundary.
+- **H. Dyrssen and E. Ekström** (2018), *"Sequential testing of a Wiener process with costly observations"* (doi:10.1080/07474946.2018.1427973). Sequential testing in which each observation has a cost.
+- **T. L. Lai, Y. C. Yao and F. AitSahlia** (2007), *"Corrected random walk approximations to free boundary problems in optimal stopping"* (doi:10.1239/aap/1189518637). Corrections between discrete and continuous stopping boundaries.
+- **G. Leduc** (2025), *"Convergence Speed of Bermudan, Randomized Bermudan, and Canadian Options"* (doi:10.3390/math13020213). Corollary 1 is an upper bound of order 1/n for n equally spaced dates.
+- **D. S. Bunch and H. Johnson** (1992), *"A simple and numerically efficient valuation method for American puts using a modified Geske-Johnson approach"* (https://ideas.repec.org/a/bla/jfinan/v47y1992i2p809-16.html). Choosing exercise times in a numerical approximation.
+- **G. Peskir** (2005), *"On the American Option Problem"* (https://personalpages.manchester.ac.uk/staff/goran.peskir/american.pdf). American put boundary and early exercise premium.
+- **X. Chen and H. Cheng** (2012), *"Regularity of the free boundary for the American put option"* (10.3934/dcdsb.2012.17.1751). Boundary regularity away from expiry.
 
 ## Verification
 
@@ -87,6 +90,6 @@ lake build BlackScholesAmericanPutSharpCalendar Challenge Solution
 lake env lean BlackScholesAmericanPutSharpCalendar/Verify.lean
 ```
 
-Result page: https://mathdiscoveries.org/results/black-scholes-american-put-sharp-calendar-loss-synthesis
+Result page: https://mathdiscoveries.org/results/exact-loss-rate-exercise-dates-chosen-one-time
 
 Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
