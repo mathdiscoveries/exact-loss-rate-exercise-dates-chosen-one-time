@@ -35,6 +35,14 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CITATION.cff",
+      "source_sha256": "34d7a69b361d0426da985daba82cf19fc27c05549d9f2f965e012466107657e5",
+      "source_lines": 10,
+      "reader_sha256": "2c0d100bc2c341412b4acb4386223ef62031c025040f77fbd9afc9f34aaa01e4",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "README.md",
       "source_sha256": "8dd93f4984de4a3877ff69d33d971903c07bf982bec6819381a9632be6404f2c",
       "source_lines": 99,
