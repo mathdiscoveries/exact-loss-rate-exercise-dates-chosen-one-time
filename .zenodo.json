@@ -99,7 +99,22 @@
       "scheme": "doi"
     },
     {
+      "identifier": "https://doi.org/10.1111/j.0960-1627.2005.00214.x",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.3934/dcdsb.2012.17.1751",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.6092/unibo/amsacta/2548",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1111/j.1467-9965.1992.tb00040.x",
       "relation": "references",
       "resource_type": "publication-article"
     }

@@ -89,7 +89,7 @@ sources:
     location: "https://arxiv.org/abs/1212.4717"
     relationship: background
     author_endorsement: n/a
-    note: "Published or posted in 2012. Observation times may depend on the past. The risk is a detection delay and a false-alarm probability."
+    note: "Published or posted in 2012. Observation times may depend on the past. The risk is a detection delay and a false-alarm probability. Proposition 2.3 and Lemma 2.1 give the jump-operator recursion and the measurable first optimal delay, the method behind markov_policy_optimal."
   - title: "Adaptive Approximation of the Minimum of Brownian Motion"
     authors: ["J. M. Calvin", "M. Hefter", "A. Herzwurm"]
     id: "arXiv:1601.01276"
@@ -153,7 +153,7 @@ sources:
     location: "https://doi.org/10.1080/07474946.2018.1427973"
     relationship: background
     author_endorsement: n/a
-    note: "Published or posted in 2018. Sequential testing in which each observation has a cost."
+    note: "Published or posted in 2018. Sequential testing in which each observation has a cost. Theorem 3.1 is the same recursion."
   - title: "Corrected random walk approximations to free boundary problems in optimal stopping"
     authors: ["T. L. Lai", "Y. C. Yao", "F. AitSahlia"]
     id: "doi:10.1239/aap/1189518637"
@@ -182,12 +182,12 @@ sources:
 
   - title: "On the American Option Problem"
     authors: ["G. Peskir"]
-    id: "https://personalpages.manchester.ac.uk/staff/goran.peskir/american.pdf"
+    id: "doi:10.1111/j.0960-1627.2005.00214.x"
     type: "paper"
-    location: "Section 2, (2.13) to (2.18)"
+    location: "Abstract"
     relationship: "background"
     author_endorsement: "n/a"
-    note: "2005. American put boundary and early exercise premium."
+    note: "2005. Early exercise premium representation and an integral equation for the boundary."
 
   - title: "Regularity of the free boundary for the American put option"
     authors: ["X. Chen", "H. Cheng"]
@@ -197,6 +197,60 @@ sources:
     relationship: "background"
     author_endorsement: "n/a"
     note: "2012. Boundary regularity away from expiry."
+
+  - title: "A short course on American options"
+    authors: ["A. Pascucci"]
+    id: "doi:10.6092/unibo/amsacta/2548"
+    type: "paper"
+    location: "Theorem 4.45, Proposition 4.47, Lemma 4.49 and equation (4.86)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "2009. Optimal exercise, shape of the value and early exercise premium."
+
+  - title: "Alternative Characterizations of American Put Options"
+    authors: ["P. Carr", "R. Jarrow", "R. Myneni"]
+    id: "doi:10.1111/j.1467-9965.1992.tb00040.x"
+    type: "paper"
+    location: "Page 3 of the authors' version of February 1992"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "1992. The boundary is smooth and nondecreasing and ends at the strike."
+
+  - title: "Optimal Stopping with Discrete Costly Observations"
+    authors: ["Y. Wang"]
+    id: "https://www.diva-portal.org/smash/get/diva2:1241503/FULLTEXT01.pdf"
+    type: "paper"
+    location: "Theorems 2.3.13 and 2.4.1"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "2018. The jump-operator recursion for a perpetual American put with at most n observations, each at a positive cost. There is no expiry and no loss rate against American exercise."
+
+  - title: "Disorder detection with costly observations"
+    authors: ["E. Bayraktar", "E. Ekström", "J. Guo"]
+    id: "arXiv:2002.00930"
+    type: "paper"
+    location: "Propositions 2.3 and 2.5"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "2022. Published as doi:10.1017/jpr.2021.63. The recursion with an attained and measurable first optimal delay, for detecting a change."
+
+  - title: "Optimal Stopping with Randomly Arriving Stopping Opportunities"
+    authors: ["J. A. Dekker", "R. J. A. Laeven", "J. G. M. Schoenmakers", "M. H. Vellekoop"]
+    id: "arXiv:2311.11098"
+    type: "paper"
+    location: "Abstract"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "2026. Exercise opportunities that arrive at random."
+
+  - title: "Constrained Optimal Stopping, Liquidity and Effort"
+    authors: ["D. Hobson", "M. Zeng"]
+    id: "arXiv:1901.07270"
+    type: "paper"
+    location: "Abstract"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "2019. Poisson opportunities whose rate is chosen at a cost."
 
 lean:
   version: "leanprover/lean4:v4.35.0"

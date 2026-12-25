@@ -309,7 +309,7 @@ By (3.1) the loss is >=c'h=c'gamma/k for k>=k_0, uniformly in D and theta. So P_
 
 ## Where the constant comes from (heuristic, not part of the proof)
 
-*From above.* At distance y from the boundary, a gap h=xy^2 passes the boundary with probability about e^{-1/(2x)}, and reduces the mean of Y^{1/2} by the factor 1-x/8. Per unit of the clock int dt/Y^2, the square root contracts at rate 1/8.
+*From above.* At distance y from the boundary, a gap h=xy^2 passes the boundary with probability about e^{-1/(2x)}. If Y had no drift, the gap would multiply the mean of Y^{1/2} by about 1-x/8, so per unit of the clock int dt/Y^2 this mean would decrease at rate 1/8. The drift mu(t) of Y adds mu(t)Y/2 to the coefficient -1/8. This term tends to 0 as Y->0 at times bounded away from T, but far from the boundary it can outweigh 1/8. Section 5 controls the drift by the factor e^{-beta t} and the slack eta.
 
 *From below.* Without drift, log Y in that clock is a Brownian motion with drift -1/2. Its survival in (-m,m) decays at rate lambda=1/8+pi^2/(8m^2), which decreases to 1/8 as m->infinity.
 
