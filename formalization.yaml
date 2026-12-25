@@ -18,12 +18,12 @@ sources:
   - title: "Black-Scholes puts with k exercise dates chosen one at a time: zero-loss cases and the exact exponential rate"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/exact-loss-rate-exercise-dates-chosen-one-time"
+    id: "https://doi.org/10.5281/zenodo.25640178"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/exact-loss-rate-exercise-dates-chosen-one-time"
+    location: "https://doi.org/10.5281/zenodo.25640178"
     relationship: other
     author_endorsement: participated
-    note: "The result page with the statement and the written proof. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The result page with the statement and the written proof. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/exact-loss-rate-exercise-dates-chosen-one-time."
   - title: "Pricing American options under negative rates"
     authors:
       - "J. Healy"
