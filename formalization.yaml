@@ -72,16 +72,14 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Regular grids of dates with infinite horizon."
-  - title: "The Levy-Ciesielski construction of Brownian motion"
-    authors:
-      - "Lévy"
-      - "Ciesielski"
-    id: "Levy-Ciesielski construction"
-    type: folklore
-    location: "BrownianExists.lean"
+  - title: "On the expected uniform error of Brownian motion approximated by the Lévy-Ciesielski construction"
+    authors: ["B. Brown", "M. Griebel", "F. Y. Kuo", "I. H. Sloan"]
+    id: "arXiv:1706.00915"
+    type: paper
+    location: "https://arxiv.org/abs/1706.00915 (Section 1, equation (1.1); Section 2, equations (2.1) to (2.3))"
     relationship: adapts
     author_endorsement: n/a
-    note: "A textbook construction. isBrownianReal_brownPath in BrownianExists.lean carries it out for a Brownian bridge and changes time to reach all t >= 0. It supplies the Brownian motion used by the witnesses in Sanity.lean."
+    note: "Equation (1.1) is the Lévy-Ciesielski series on [0, 1], with independent standard normal coefficients on triangle functions. Section 1 states that it converges uniformly to Brownian motion almost surely and names Lévy (1948) and Ciesielski (1961) as original works. Section 2 proves the uniform convergence: at each time at most one term of a level is nonzero, and the largest terms of the levels are summable. BrownianExists.lean uses the series without its linear term, which gives a Brownian bridge, and the same estimate, with a fourth-moment bound in place of the Borel-Cantelli lemma (ae_tame, abs_level_le). It also proves the covariance and changes time to reach all t >= 0. The witnesses in Sanity.lean use brownPath under coefMeasure. The theorem isBrownianReal_brownPath proves that this process is a Brownian motion."
   - title: "Quickest Detection with Discretely Controlled Observations"
     authors: ["E. Bayraktar", "R. Kravitz"]
     id: "arXiv:1212.4717"
