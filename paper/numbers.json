@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "clock",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "degree": {
+      "auxiliary": false,
+      "key": "degree",
+      "note": "Degree of the squared cubic",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    }
+  }
+}
