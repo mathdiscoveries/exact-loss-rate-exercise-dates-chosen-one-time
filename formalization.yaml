@@ -30,9 +30,9 @@ sources:
     id: "https://arxiv.org/abs/2109.15157"
     type: paper
     location: "Proposition 2"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "No early exercise when r <= 0 and r <= q. With q = 0 this is the case r <= 0 of zero_loss_classification, which Lean proves and does not assume."
+    note: "No early exercise when r <= 0 and r <= q. With q = 0 and r <= 0, Lean independently proves that waiting until expiry is optimal (american_eq_expiry). This gives presetLoss_eq_zero_of_nonpos and the nonpositive-rate case of zero_loss_classification."
   - title: "Advanced Derivatives Pricing and Risk Management"
     authors:
       - "C. Albanese"
@@ -40,9 +40,9 @@ sources:
     id: "ISBN 9780120476824"
     type: book
     location: "Chapter 1, Pricing Theory, p. 96, Proposition, part (ii)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "The American put is worth more than the European one exactly when r > 0. This is the case k = 1 of zero_loss_classification, which Lean proves and does not assume."
+    note: "The American put is worth more than the European one exactly when r > 0. This is the case k = 1 of zero_loss_classification, which Lean proves again and does not assume."
   - title: "Optimal Stopping and Free-Boundary Problems"
     authors:
       - "G. Peskir"
@@ -50,9 +50,9 @@ sources:
     id: "Peskir-Shiryaev, section 25"
     type: book
     location: "Section 25"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "The exercise boundary of the American put. Lean proves the facts it needs directly."
+    note: "The exercise boundary of the American put. For r > 0, Lean proves the facts it needs again, by another argument: exercise_boundary, with val_eq_pay_iff, continuous_bd and antitone_bd."
   - title: "A matched asymptotic expansions approach to continuity corrections for discretely sampled options. Part 2: Bermudan options"
     authors:
       - "Howison"
@@ -79,17 +79,17 @@ sources:
     id: "Levy-Ciesielski construction"
     type: folklore
     location: "BrownianExists.lean"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "A textbook construction. It supplies the Brownian motion used by the witnesses in Sanity.lean."
+    note: "A textbook construction. isBrownianReal_brownPath in BrownianExists.lean carries it out for a Brownian bridge and changes time to reach all t >= 0. It supplies the Brownian motion used by the witnesses in Sanity.lean."
   - title: "Quickest Detection with Discretely Controlled Observations"
     authors: ["E. Bayraktar", "R. Kravitz"]
     id: "arXiv:1212.4717"
     type: paper
     location: "https://arxiv.org/abs/1212.4717"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Published or posted in 2012. Observation times may depend on the past. The risk is a detection delay and a false-alarm probability. Proposition 2.3 and Lemma 2.1 give the jump-operator recursion and the measurable first optimal delay, the method behind markov_policy_optimal."
+    note: "Published or posted in 2012. Observation times may depend on the past. The risk is a detection delay and a false-alarm probability. Proposition 2.3 and Lemma 2.1 give the jump-operator recursion and the measurable first optimal delay, the method behind markov_policy_optimal, used here with a finite expiry and no cost (Dyn, measurable_bestFrac)."
   - title: "Adaptive Approximation of the Minimum of Brownian Motion"
     authors: ["J. M. Calvin", "M. Hefter", "A. Herzwurm"]
     id: "arXiv:1601.01276"
@@ -151,9 +151,9 @@ sources:
     id: "doi:10.1080/07474946.2018.1427973"
     type: paper
     location: "https://doi.org/10.1080/07474946.2018.1427973"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Published or posted in 2018. Sequential testing in which each observation has a cost. Theorem 3.1 is the same recursion."
+    note: "Published or posted in 2018. Sequential testing in which each observation has a cost. Theorem 3.1 is the same recursion, used here without the cost in markov_policy_optimal."
   - title: "Corrected random walk approximations to free boundary problems in optimal stopping"
     authors: ["T. L. Lai", "Y. C. Yao", "F. AitSahlia"]
     id: "doi:10.1239/aap/1189518637"
@@ -167,9 +167,9 @@ sources:
     id: "doi:10.3390/math13020213"
     type: paper
     location: "https://doi.org/10.3390/math13020213"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Published or posted in 2025. Corollary 1 is an upper bound of order 1/n for n equally spaced dates."
+    note: "Published or posted in 2025. Corollary 1 is an upper bound of order 1/n for n equally spaced dates. For the put with r >= 0, presetLoss_le_div proves P_k <= r K T / k for every k >= 1 by using equally spaced dates. preset_order uses this bound for r > 0."
 
   - title: "A simple and numerically efficient valuation method for American puts using a modified Geske-Johnson approach"
     authors: ["D. S. Bunch", "H. Johnson"]
@@ -203,36 +203,36 @@ sources:
     id: "doi:10.6092/unibo/amsacta/2548"
     type: "paper"
     location: "Theorem 4.45, Proposition 4.47, Lemma 4.49 and equation (4.86)"
-    relationship: "background"
+    relationship: independently-proves
     author_endorsement: "n/a"
-    note: "2009. Optimal exercise, shape of the value and early exercise premium."
+    note: "2009. Optimal exercise, shape of the value and early exercise premium. For r >= 0 and a fixed stock price, val_mono shows that the value is nonincreasing as calendar time passes. The Lean proof does not use the premium formula."
 
   - title: "Alternative Characterizations of American Put Options"
     authors: ["P. Carr", "R. Jarrow", "R. Myneni"]
     id: "doi:10.1111/j.1467-9965.1992.tb00040.x"
     type: "paper"
     location: "Page 3 of the authors' version of February 1992"
-    relationship: "background"
+    relationship: independently-proves
     author_endorsement: "n/a"
-    note: "1992. The boundary is smooth and nondecreasing and ends at the strike."
+    note: "1992. The boundary is smooth and nondecreasing and ends at the strike. For r > 0, exercise_boundary proves again that it is continuous and nondecreasing and ends at the strike. Lean does not prove or use smoothness."
 
   - title: "Optimal Stopping with Discrete Costly Observations"
     authors: ["Y. Wang"]
     id: "https://www.diva-portal.org/smash/get/diva2:1241503/FULLTEXT01.pdf"
     type: "paper"
     location: "Theorems 2.3.13 and 2.4.1"
-    relationship: "background"
+    relationship: adapts
     author_endorsement: "n/a"
-    note: "2018. The jump-operator recursion for a perpetual American put with at most n observations, each at a positive cost. There is no expiry and no loss rate against American exercise."
+    note: "2018. The jump-operator recursion for a perpetual American put with at most n observations, each at a positive cost. There is no expiry and no loss rate against American exercise. markov_policy_optimal uses the recursion with a finite expiry and no cost."
 
   - title: "Disorder detection with costly observations"
     authors: ["E. Bayraktar", "E. Ekström", "J. Guo"]
     id: "arXiv:2002.00930"
     type: "paper"
     location: "Propositions 2.3 and 2.5"
-    relationship: "background"
+    relationship: adapts
     author_endorsement: "n/a"
-    note: "2022. Published as doi:10.1017/jpr.2021.63. The recursion with an attained and measurable first optimal delay, for detecting a change."
+    note: "2022. Published as doi:10.1017/jpr.2021.63. The recursion with an attained and measurable first optimal delay, for detecting a change. markov_policy_optimal uses both for the put."
 
   - title: "Optimal Stopping with Randomly Arriving Stopping Opportunities"
     authors: ["J. A. Dekker", "R. J. A. Laeven", "J. G. M. Schoenmakers", "M. H. Vellekoop"]
