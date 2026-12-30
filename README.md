@@ -1,4 +1,4 @@
-# Black-Scholes puts with k exercise dates chosen one at a time: zero-loss cases and the exact exponential rate (Lean 4)
+# Exact loss rate for exercise dates chosen one at a time (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
