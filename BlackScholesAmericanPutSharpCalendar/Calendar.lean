@@ -12,8 +12,9 @@ public import BlackScholesAmericanPutSharpCalendar.Translate
 # Elementary facts about schedules
 
 Adding the expiry as one more date turns a `k`-date schedule into a `(k + 1)`-date one, so the
-losses do not increase with `k ≥ 1`. Preset schedules are the finite sets of dates that contain the
-expiry. The decision to exercise at a date is known at that date.
+losses do not increase with `k ≥ 1`. On a nonempty space, the distinct dates of preset schedules
+with `k ≥ 1` are precisely the subsets of `[0, T]` of size at most `k` containing `T`. The
+decision to exercise at a date is known at that date.
 -/
 
 @[expose] public section
@@ -169,7 +170,8 @@ theorem exists_preset_of_finset (P : Measure Ω) (B : ℝ≥0 → Ω → ℝ) {k
     · exact hmem _
     · exact hT
 
-/-- Every preset schedule arises from such a set. -/
+/-- Every preset schedule with `k ≥ 1` on a nonempty space has such a set of distinct dates,
+independently of where repetitions occur. -/
 theorem exists_finset_of_preset [Nonempty Ω] {k : ℕ} (hk : 1 ≤ k) {τ : Fin k → Ω → ℝ≥0}
     (h : Preset P B T k τ) : ∃ D : Finset ℝ≥0, T ∈ D ∧ (∀ t ∈ D, t ≤ T) ∧ D.card ≤ k ∧
       ∀ ω t, t ∈ D ↔ ∃ i, τ i ω = t := by

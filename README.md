@@ -89,6 +89,8 @@ No limit of `k P_k` and no remainder term in the rate is claimed. In `zero_loss_
 - **A. Pascucci** (2009), *"A short course on American options"* (doi:10.6092/unibo/amsacta/2548). Theorem 4.45, Proposition 4.47, Lemma 4.49 and equation (4.86). Optimal exercise, shape of the value and early exercise premium. For r >= 0 and a fixed stock price, val_mono shows that the value is nonincreasing as calendar time passes. The Lean proof does not use the premium formula.
 - **P. Carr, R. Jarrow and R. Myneni** (1992), *"Alternative Characterizations of American Put Options"* (doi:10.1111/j.1467-9965.1992.tb00040.x, page 3 of the [authors' version](https://engineering.nyu.edu/sites/default/files/2019-01/CarrMathFinanceApr92-a.pdf)). The boundary is smooth and nondecreasing and ends at the strike. For r > 0, exercise_boundary proves again that it is continuous and nondecreasing and ends at the strike. Lean does not prove or use smoothness.
 
+Note on the dated search log: `sources/litsearch.md` (lines 54–55) is kept as recorded on 2026-12-23 and groups Howison, discrete-grid studies and corrected random walk approximations under losses of order `1/k`. More precisely, Howison treats a fixed-horizon equidistant mesh of order `1/k`, Dupuis and Wang study a perpetual (infinite-horizon) mesh `h`, and Lai, Yao and AitSahlia study boundary corrections; the latter studies do not all use a finite budget `k`.
+
 ## Verification
 
 ```sh
@@ -98,4 +100,4 @@ lake env lean BlackScholesAmericanPutSharpCalendar/Verify.lean
 
 Result page: https://mathdiscoveries.org/results/exact-loss-rate-exercise-dates-chosen-one-time
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "sources_sha256": "0c5e65e42385d5d996f3d6d37da84c05df1b0bb2e2c49f122f2e5f026c26fd6b",
+  "sources_sha256": "bb44c8ca194efc6b037d2a9344ff82c0344c9b18ab1a5f9a9cbb8e916dc16245",
   "discipline": "econ-finance",
   "scope": {
     "axiom_reports": 590,
@@ -567,5 +567,6 @@
     }
   ],
   "verdict": "PASS",
-  "blocking_reds": 0
+  "blocking_reds": 0,
+  "shipped_source_files": 55
 }

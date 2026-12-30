@@ -7,7 +7,7 @@ Section 1 treats r <= 0. Section 2 proves (b). Section 3 collects facts for r > 
 **Preliminaries on schedules.** Let (tau_i) be a k-date adaptive schedule.
 
 * Repeating the last date T turns a k-date schedule into a (k+1)-date one, so D_k and P_k are nonincreasing in k. Preset schedules are adaptive, so 0 <= D_k <= P_k.
-* A finite set containing T with at most k elements, listed in increasing order with T repeated, is a preset schedule, and every preset schedule arises in this way.
+* Every finite subset of [0,T] containing T with at most k elements gives a preset schedule by sorting and padding with T. Every preset schedule has the same exercise opportunities as one of these schedules. Its repetitions may occur at any date.
 * Let theta be an exercise time. As {theta=tau_i} and {theta>tau_i} belong to F_{tau_i}, the decision to exercise at tau_i is known at tau_i. On {theta>tau_i} we have i<k and theta>=tau_{i+1}, because theta takes only the values tau_1,...,tau_k.
 * F_0 is trivial up to null sets, so tau_{i+1} is a.s. constant on any event {tau_i=0} of probability 1.
 
@@ -293,7 +293,7 @@ Let r>0 and S_0>b(0). This section proves the order bound only; constants may de
 * E_2: theta<tau*, S_theta<K and 0<Y_theta<eps sqrt h.
 * E_3: theta>=tau*.
 
-These events include the future condition tau*<=T/2, which is not known at theta. So we condition on their observable parts.
+These events include the condition tau*<=T/2, which need not be known at an early exercise time theta. It is known if theta is at least T/2. So we condition on their observable parts.
 
 *E_2.* Let R_2={theta<tau*, theta<=T/2, S_theta<K, 0<Y_theta<eps sqrt h}∈F_theta. Then E_2⊂R_2. Let J be the event that Y does not reach 0 within time h after theta. On R_2, P(J|F_theta)<=P(min_{s<=h}W_s>-eps sqrt h-Mh)<=eps+M sqrt h<=q/4. On E_2 minus J, tau*<=T/2 lies within h of the date theta, so N occurs. Hence E_2∪(E_3∩N)⊂(R_2∩J)∪N has probability at most q/2, and P(E_1)+P(E_3 minus N)>=q/2.
 
@@ -320,5 +320,5 @@ By (3.1) the loss is >=c'h=c'gamma/k for k>=k_0, uniformly in D and theta. So P_
 ## Relation to known work
 
 * *No early exercise.* The case r<=0, and the fact that the American put exceeds the European one exactly when r>0, are published (Healy, arXiv:2109.15157, Proposition 2; Albanese-Campolieti, *Advanced Derivatives Pricing and Risk Management*, Chapter 1, p. 96). They give the branch r<=0 and the case k=1 of (a).
-* *Dates fixed in advance.* For equally spaced dates, the matched asymptotics of Howison (*A matched asymptotic expansions approach to continuity corrections for discretely sampled options. Part 2: Bermudan options*, sec. 3.4), the regular-grid expansion of Dupuis and Wang (arXiv:math/0505241), and the corrected random walk approximations in doi:10.1239/aap/1189518637 concern losses of order 1/k. Part (g) is an elementary order bound and does not improve on them.
+* *Dates fixed in advance.* Howison (*A matched asymptotic expansions approach to continuity corrections for discretely sampled options. Part 2: Bermudan options*, sec. 3.4) treats equidistant exercise, Dupuis and Wang (arXiv:math/0505241) study an infinite horizon with mesh h, and Lai, Yao and AitSahlia (doi:10.1239/aap/1189518637) study boundary corrections. Part (g) gives the familiar upper order on an equidistant finite grid and a matching lower bound uniform over arbitrary deterministic placements.
 * The exponential order in (c) appears only because the next date may depend on what has been observed at the current one.

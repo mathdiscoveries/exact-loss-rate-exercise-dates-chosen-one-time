@@ -181,7 +181,7 @@ theorem dates_ge_explicit (hr : 0 < r) (hσ : 0 < σ) (hK : 0 < K) {T : ℝ≥0}
   calc _ = q * Λ ^ 2 := by rw [hq]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_right h4 (sq_nonneg _)
 
-/-- The identity behind the quartic bound for the square root. -/
+/-- The identity behind the cubic upper bound for the square root on `v ≥ -1`. -/
 lemma root_poly_identity (v : ℝ) :
     (1 + v / 2 - v ^ 2 / 8 + v ^ 3 / 16) ^ 2 - (1 + v) = v ^ 4 / 256 * (20 - 4 * v + v ^ 2) := by
   ring

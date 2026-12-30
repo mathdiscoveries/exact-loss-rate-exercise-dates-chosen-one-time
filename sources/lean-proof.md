@@ -43,7 +43,7 @@ Lean proof needs none of them and assumes nothing in their place.
 |---|---|
 | `D_k` and `P_k` are nonincreasing in `k` | `adaptLoss_anti`, `presetLoss_anti` [Calendar] |
 | `0 <= D_k <= P_k` | `adaptLoss_nonneg`, `adaptLoss_le_presetLoss` [Translate] |
-| preset schedules are the finite sets of at most `k` dates containing `T` | `exists_preset_of_finset`, `exists_finset_of_preset` [Calendar] |
+| for `k >= 1` on a nonempty space, the sets of distinct dates of preset schedules are exactly the subsets of `[0, T]` with at most `k` elements containing `T` | `exists_preset_of_finset`, `exists_finset_of_preset` [Calendar] |
 | the decision at `tau_i` is known at `tau_i` | `past_decision` [Calendar] |
 | almost surely on `{theta > tau_i}`, `i < k` and `theta >= tau_{i+1}` | `next_le_exercise` [Calendar] |
 | `F_0` is trivial up to null sets | `prob_zero_or_one` [ZeroOne] |

@@ -1,14 +1,130 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
-      "path": ".zenodo.json",
-      "source_sha256": "9b3e2f32b79e245d532cc9c7a85a5ecb93f085ea76875fc1490dc832d95bada7",
-      "source_lines": 103,
-      "reader_sha256": "cf6f7f342043f179cf61059162f64cdfcd20038588d6973fd263e87800d30135",
-      "reader_lines": 128,
-      "summary": "standalone reader metadata export"
+      "path": "BlackScholesAmericanPutSharpCalendar/Calendar.lean",
+      "source_sha256": "fff1b3ae9613f8c219a57d9114344832e9db9904592231820b61eff3064dd7ce",
+      "source_lines": 221,
+      "reader_sha256": "fff1b3ae9613f8c219a57d9114344832e9db9904592231820b61eff3064dd7ce",
+      "reader_lines": 221,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "368f16fd9013c5a08c2c50bbee0b0ac080441fbcf8c2a3de350e7783e47b7322",
+      "dossier_code_sha256": "de2a708ef7a0cd3d133b3a4986428f5adc6cdafe6bac8dbacdb421b9939b9287",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "BlackScholesAmericanPutSharpCalendar/WrittenBounds.lean",
+      "source_sha256": "9b36e8ae8a681f144bdc9ab104fccd155d81ce5e1e28cda1e41fc3b1899fe1e4",
+      "source_lines": 249,
+      "reader_sha256": "9b36e8ae8a681f144bdc9ab104fccd155d81ce5e1e28cda1e41fc3b1899fe1e4",
+      "reader_lines": 249,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ea7ebd6a30d99f3da4c00beda03e85eba691e46f2922fd213af868f1a4c0d9c4",
+      "dossier_code_sha256": "99b96a6b0d1dc256ce46bbc3003682f4e140f13dd7891273fc7423df304d31c3",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "BlackScholesAmericanPutSharpCalendar/fidelity-packet-record.json",
@@ -22,16 +138,16 @@
       "path": "BlackScholesAmericanPutSharpCalendar/fidelity.json",
       "source_sha256": "06bb6d1584b2ce675f3de08843aca1237847bfd91ec7ee3525256d212cb41ab2",
       "source_lines": 598,
-      "reader_sha256": "d85472745718e24386cd27b51191e347b28005d333d98c89d36e82a52cac3bee",
-      "reader_lines": 571,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "1c86c9df0ec1f666f293f14f88b798446d85476149b761c615e8d6318fce341b",
+      "reader_lines": 572,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "BlackScholesAmericanPutSharpCalendar/receipt.json",
-      "source_sha256": "f81edc088258e19b7396bd22fffd4e83e5c2091f4e88ab369cc0cd3d278d79cb",
-      "source_lines": 6222,
-      "reader_sha256": "a26226d7d33279b09057a2177a95dfffa09dbdb37e31b15390c33d035a8d8945",
-      "reader_lines": 5873,
+      "source_sha256": "faadc57f5e33b548391d86f87859b7be11af8929e5c67fdfa1633046cc8c5fc9",
+      "source_lines": 6301,
+      "reader_sha256": "1d83adcb7cfe41eddb6ac437c726ee5ee210ab945ed0cbf001cf0210514aa510",
+      "reader_lines": 5874,
       "summary": "standalone reader metadata export"
     },
     {
@@ -44,10 +160,10 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "8864180d1c96f2b4a6039fc1b5b3666389c831e167ef14626c99e40960fe64c6",
-      "source_lines": 99,
-      "reader_sha256": "21e25386b65f9c7c67244f8f42634fe03942a676fc6d1c8069abbe8df75fd851",
-      "reader_lines": 101,
+      "source_sha256": "5d6168d35a0a1581169eace53dc93f2a4f483522a8ca9aebeead61a976b8d011",
+      "source_lines": 101,
+      "reader_sha256": "17b713af91541da69eae21b504183079bd131c77eb351d88ae19acf1feb72de9",
+      "reader_lines": 103,
       "summary": "reader checksum note added"
     },
     {
