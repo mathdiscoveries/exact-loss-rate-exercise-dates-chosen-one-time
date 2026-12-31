@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "7b75587deef75040ad43b273bb341baf78dcc40344b759a41e8cf8f0b36eb91c",
+      "source_lines": 123,
+      "reader_sha256": "1284a8d187ba277c480585261d82de8caac09ba4e0bee9b5ec4c063222b1dc8a",
+      "reader_lines": 163,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "BlackScholesAmericanPutSharpCalendar/Calendar.lean",
       "source_sha256": "fff1b3ae9613f8c219a57d9114344832e9db9904592231820b61eff3064dd7ce",
       "source_lines": 221,

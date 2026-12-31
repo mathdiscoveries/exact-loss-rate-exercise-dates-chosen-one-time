@@ -149,13 +149,13 @@ The rule is a Markov policy: tau_1 is deterministic, and each later date, like t
 
 ## 6. No adaptive schedule does better: proof of (d)
 
-Fix a compact J in (b(0),infinity), eta∈(0,1/4), m>=1 and omega∈(0,1), and put lambda=1/8+pi^2/(8m^2). We prove:
+Fix a nonempty compact J in (b(0),infinity), eta∈(0,1/4), m>=1 and omega∈(0,1), and put lambda=1/8+pi^2/(8m^2). We prove:
 
 **Proposition 4.** There is Lambda_0, depending only on J, eta, m, omega and the contract, such that, if S_0∈J, k>=1, Lambda>=Lambda_0, and some k-date adaptive schedule with some exercise time theta has loss at most Ke^{-Lambda}, then
 
 (6.0) k >= e^{-2omega}(1-eta)Lambda^2/lambda.
 
-Since e^{-2omega}(1-eta)/lambda->8 as omega, eta->0 and m->infinity, this gives (d).
+Since e^{-2omega}(1-eta)/lambda->8 as omega, eta->0 and m->infinity, this gives (d). (The set J in (d) is nonempty, as in (c). For an empty J there would be no S_0 to consider, and the assertion of (d) would hold trivially.)
 
 In the proof, constants and o(1) terms (as Lambda->infinity) may depend on J, eta, m, omega and the contract, but not on S_0∈J, on k, or on the schedule. Statements are asserted for all Lambda beyond a bound of the same kind ("large Lambda"). Fix a schedule and theta as in the proposition. Recall theta<=T.
 
@@ -171,7 +171,7 @@ So a->0 and a^{-2}=O(Lambda). For large Lambda, a<Y_0 for all S_0∈J, ae^m<=1 a
 
  H_0=H∧(T/4), E={H<=T/4}.
 
-Then E∈F_{H_0}, and H=H_0, Y_{H_0}=a on E. Also P(E)>=p:=P(Y hits 0 by time T/4)>0 (Girsanov), and p can be chosen the same for all S_0∈J, because Y_t is increasing in S_0, so that this probability is smallest at S_0=max J. **Everything below takes place on E; off E nothing is charged.**
+Then E∈F_{H_0}, and H=H_0, Y_{H_0}=a on E. Also P(E)>=p:=P(Y hits 0 by time T/4)>0 (Girsanov), and p can be chosen the same for all S_0∈J, because Y_t is increasing in S_0, so that this probability is smallest at S_0=max J; this maximum exists and lies in (b(0),infinity), because J is a nonempty compact subset of that interval. **Everything below takes place on E; off E nothing is charged.**
 
 *Clock and cutoff.* On E put, for t>=H and as long as Y>0 on [H,t],
 
@@ -275,11 +275,11 @@ This is (6.0), and Proposition 4 and (d) are proved. ∎
 
 ## 7. Proof of (c) and (f)
 
-*(c).* Let J be a compact subset of (b(0),infinity) and Lambda_k(S_0)=log(K/D_k(S_0)), which is finite by Section 4 and >=0 because D_k<=A<=K. By (5.5), liminf_k inf_J k^{-1/2}Lambda_k>=1/sqrt 8. In particular inf_J Lambda_k->infinity. By Section 2 the loss D_k(S_0)=Ke^{-Lambda_k(S_0)} is attained by a schedule with an exercise time. So for every delta∈(0,1), (d) applies with Lambda=Lambda_k(S_0) for all S_0∈J as soon as k is large, and gives Lambda_k(S_0)^2<=k/(8-delta). Hence limsup_k sup_J k^{-1/2}Lambda_k<=(8-delta)^{-1/2} for every delta. The two bounds give the uniform limit.
+*(c).* Let J be a nonempty compact subset of (b(0),infinity) and Lambda_k(S_0)=log(K/D_k(S_0)), which is finite by Section 4 and >=0 because D_k<=A<=K. By (5.5), liminf_k inf_J k^{-1/2}Lambda_k>=1/sqrt 8. In particular inf_J Lambda_k->infinity. By Section 2 the loss D_k(S_0)=Ke^{-Lambda_k(S_0)} is attained by a schedule with an exercise time. So for every delta∈(0,1), (d) applies with Lambda=Lambda_k(S_0) for all S_0∈J as soon as k is large, and gives Lambda_k(S_0)^2<=k/(8-delta). Hence limsup_k sup_J k^{-1/2}Lambda_k<=(8-delta)^{-1/2} for every delta. As J is nonempty, sup_J |k^{-1/2}Lambda_k-1/sqrt 8| is the larger of the two numbers sup_J k^{-1/2}Lambda_k-1/sqrt 8 and 1/sqrt 8-inf_J k^{-1/2}Lambda_k, and it is >=0. By the two bounds, neither number has a positive limsup as k->infinity. This gives the uniform limit.
 
 *Failure of uniformity on the whole region.* Fix k>=2. The schedule {0,T} with exercise at 0 gives D_k(S_0)<=V(0,S_0)-g(S_0)->0 as S_0 decreases to b(0), by continuity of V. Also D_k(S_0)<=V(0,S_0)<=K P(min_{t<=T}S_t<K)->0 as S_0->infinity. So for each k>=2, k^{-1/2}log(K/D_k) is unbounded on (b(0),infinity).
 
-*(f).* D_k is nonincreasing in k and tends to 0 by (c), so N(eps) is finite. For fixed k, D_k(S_0) is positive (Section 4) and continuous in S_0: it is V(0,S_0) minus (2.2) (or minus the European value if k=1), and (2.2) is a maximum over the compact set u∈[0,T] of a jointly continuous function of (u,S_0). So inf_J D_k>0 for each k, and N(eps)->infinity uniformly on J as eps->0. With n=N(eps)>=2, D_n<=eps K<D_{n-1}, that is, Lambda_{n-1}<log(1/eps)<=Lambda_n. By (c), log(1/eps)=(1+o(1))sqrt(n/8), uniformly on J. Hence N(eps)=(8+o(1))log^2(1/eps), uniformly on J. ∎
+*(f).* Let J be a nonempty compact subset of (b(0),infinity); for an empty set of starting prices the uniformity asserted in (f) is trivial. D_k is nonincreasing in k and tends to 0 by (c), so N(eps) is finite. For fixed k, D_k(S_0) is positive (Section 4) and continuous in S_0: it is V(0,S_0) minus (2.2) (or minus the European value if k=1), and (2.2) is a maximum over the compact set u∈[0,T] of a jointly continuous function of (u,S_0). So inf_J D_k>0 for each k, and N(eps)->infinity uniformly on J as eps->0. With n=N(eps)>=2, D_n<=eps K<D_{n-1}, that is, Lambda_{n-1}<log(1/eps)<=Lambda_n. By (c), log(1/eps)=(1+o(1))sqrt(n/8), uniformly on J. Hence N(eps)=(8+o(1))log^2(1/eps), uniformly on J. ∎
 
 ## 8. Dates fixed in advance: proof of (g)
 

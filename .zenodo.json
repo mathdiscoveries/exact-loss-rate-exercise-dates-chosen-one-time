@@ -122,6 +122,41 @@
       "identifier": "10.6092/unibo/amsacta/2548",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://people.maths.ox.ac.uk/howison/papers/discbermudan.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1706.00915",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://ideas.repec.org/a/bla/jfinan/v47y1992i2p809-16.html",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.diva-portal.org/smash/get/diva2:1241503/FULLTEXT01.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2002.00930",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2311.11098",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1901.07270",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

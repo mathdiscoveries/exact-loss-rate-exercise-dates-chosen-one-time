@@ -26,7 +26,7 @@ Hence, for every k >= 2, each of the statements D_k = 0 and P_k = 0 is equivalen
 
 **(b) Optimal policies exist and are Markov.** For every real r and every k >= 1 the supremum defining D_k is attained, by a Markov policy. So full knowledge of the price history does not improve on knowledge of the date, the price and the number of dates left.
 
-**(c) Exact rate of the adaptive loss.** Let r > 0. For every contract and every compact subset J of the strict continuation region (b(0), infinity),
+**(c) Exact rate of the adaptive loss.** Let r > 0. For every contract and every nonempty compact subset J of the strict continuation region (b(0), infinity),
 
   lim_{k->infinity} sup_{S_0 in J} | k^{-1/2} log( K / D_k(S_0) ) - 1/sqrt(8) | = 0.
 
